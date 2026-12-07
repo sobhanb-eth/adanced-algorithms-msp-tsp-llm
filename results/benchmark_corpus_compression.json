@@ -1,0 +1,1151 @@
+{
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "tokenizer": "cl100k_base",
+  "num_segments": 36,
+  "embedding_dim": 384,
+  "embed_runtime_ms": 752.708,
+  "query": "How can minimum spanning trees organize normalized embeddings to reduce redundant prompt segments and token candidates?",
+  "anchor_fraction": 0.25,
+  "sweep": [
+    {
+      "epsilon": 0,
+      "num_segments_total": 36,
+      "num_segments_kept": 36,
+      "num_anchors": 9,
+      "original_tokens": 673,
+      "compressed_tokens": 673,
+      "token_compression_ratio": 0.0,
+      "segment_retention_ratio": 1.0,
+      "semantic_cosine_fidelity": 1.0,
+      "segment_coverage_fidelity": 1.0,
+      "query_relevance_before": 0.59643,
+      "query_relevance_after": 0.59643,
+      "kept_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "pruned_indices": [],
+      "anchor_indices": [
+        0,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        25,
+        35
+      ],
+      "merge_map": {},
+      "runtime_ms": 11.3081,
+      "fact_families_represented": 12
+    },
+    {
+      "epsilon": 0.55,
+      "num_segments_total": 36,
+      "num_segments_kept": 36,
+      "num_anchors": 9,
+      "original_tokens": 673,
+      "compressed_tokens": 673,
+      "token_compression_ratio": 0.0,
+      "segment_retention_ratio": 1.0,
+      "semantic_cosine_fidelity": 1.0,
+      "segment_coverage_fidelity": 1.0,
+      "query_relevance_before": 0.59643,
+      "query_relevance_after": 0.59643,
+      "kept_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "pruned_indices": [],
+      "anchor_indices": [
+        0,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        25,
+        35
+      ],
+      "merge_map": {},
+      "runtime_ms": 0.8622,
+      "fact_families_represented": 12
+    },
+    {
+      "epsilon": 0.7,
+      "num_segments_total": 36,
+      "num_segments_kept": 33,
+      "num_anchors": 9,
+      "original_tokens": 673,
+      "compressed_tokens": 602,
+      "token_compression_ratio": 0.1055,
+      "segment_retention_ratio": 0.91667,
+      "semantic_cosine_fidelity": 0.99438,
+      "segment_coverage_fidelity": 0.98274,
+      "query_relevance_before": 0.59643,
+      "query_relevance_after": 0.61207,
+      "kept_indices": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "pruned_indices": [
+        2,
+        4,
+        17
+      ],
+      "anchor_indices": [
+        0,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        25,
+        35
+      ],
+      "merge_map": {
+        "2": 0,
+        "4": 3,
+        "17": 15
+      },
+      "runtime_ms": 1.0879,
+      "fact_families_represented": 12
+    },
+    {
+      "epsilon": 0.85,
+      "num_segments_total": 36,
+      "num_segments_kept": 29,
+      "num_anchors": 9,
+      "original_tokens": 673,
+      "compressed_tokens": 535,
+      "token_compression_ratio": 0.20505,
+      "segment_retention_ratio": 0.80556,
+      "semantic_cosine_fidelity": 0.99027,
+      "segment_coverage_fidelity": 0.9478,
+      "query_relevance_before": 0.59643,
+      "query_relevance_after": 0.62151,
+      "kept_indices": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        19,
+        20,
+        21,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35
+      ],
+      "pruned_indices": [
+        2,
+        4,
+        14,
+        17,
+        18,
+        22,
+        32
+      ],
+      "anchor_indices": [
+        0,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        25,
+        35
+      ],
+      "merge_map": {
+        "2": 0,
+        "4": 3,
+        "17": 15,
+        "14": 12,
+        "22": 23,
+        "18": 20,
+        "32": 31
+      },
+      "runtime_ms": 1.1015,
+      "fact_families_represented": 12
+    },
+    {
+      "epsilon": 0.95,
+      "num_segments_total": 36,
+      "num_segments_kept": 23,
+      "num_anchors": 9,
+      "original_tokens": 673,
+      "compressed_tokens": 410,
+      "token_compression_ratio": 0.39079,
+      "segment_retention_ratio": 0.63889,
+      "semantic_cosine_fidelity": 0.97502,
+      "segment_coverage_fidelity": 0.87714,
+      "query_relevance_before": 0.59643,
+      "query_relevance_after": 0.63323,
+      "kept_indices": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        17,
+        18,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        32,
+        34,
+        35
+      ],
+      "pruned_indices": [
+        2,
+        3,
+        9,
+        12,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        24,
+        31,
+        33
+      ],
+      "anchor_indices": [
+        0,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        25,
+        35
+      ],
+      "merge_map": {
+        "2": 0,
+        "3": 5,
+        "15": 5,
+        "16": 7,
+        "12": 13,
+        "9": 10,
+        "22": 23,
+        "21": 23,
+        "20": 23,
+        "19": 18,
+        "31": 30,
+        "33": 35,
+        "24": 25
+      },
+      "runtime_ms": 0.7293,
+      "fact_families_represented": 12
+    },
+    {
+      "epsilon": 1.05,
+      "num_segments_total": 36,
+      "num_segments_kept": 15,
+      "num_anchors": 9,
+      "original_tokens": 673,
+      "compressed_tokens": 265,
+      "token_compression_ratio": 0.60624,
+      "segment_retention_ratio": 0.41667,
+      "semantic_cosine_fidelity": 0.92666,
+      "segment_coverage_fidelity": 0.75227,
+      "query_relevance_before": 0.59643,
+      "query_relevance_after": 0.67113,
+      "kept_indices": [
+        0,
+        3,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        23,
+        25,
+        27,
+        28,
+        29,
+        30,
+        35
+      ],
+      "pruned_indices": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        24,
+        26,
+        31,
+        32,
+        33,
+        34
+      ],
+      "anchor_indices": [
+        0,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        25,
+        35
+      ],
+      "merge_map": {
+        "2": 0,
+        "5": 0,
+        "4": 3,
+        "1": 3,
+        "15": 0,
+        "17": 3,
+        "16": 7,
+        "12": 13,
+        "14": 13,
+        "9": 10,
+        "22": 23,
+        "21": 23,
+        "20": 23,
+        "18": 23,
+        "19": 23,
+        "31": 30,
+        "32": 30,
+        "33": 35,
+        "34": 25,
+        "24": 25,
+        "26": 35
+      },
+      "runtime_ms": 0.6533,
+      "fact_families_represented": 10
+    },
+    {
+      "epsilon": 1.15,
+      "num_segments_total": 36,
+      "num_segments_kept": 13,
+      "num_anchors": 9,
+      "original_tokens": 673,
+      "compressed_tokens": 230,
+      "token_compression_ratio": 0.65825,
+      "segment_retention_ratio": 0.36111,
+      "semantic_cosine_fidelity": 0.90906,
+      "segment_coverage_fidelity": 0.71718,
+      "query_relevance_before": 0.59643,
+      "query_relevance_after": 0.63799,
+      "kept_indices": [
+        0,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        23,
+        25,
+        28,
+        30,
+        35
+      ],
+      "pruned_indices": [
+        1,
+        2,
+        3,
+        5,
+        9,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        24,
+        26,
+        27,
+        29,
+        31,
+        32,
+        33,
+        34
+      ],
+      "anchor_indices": [
+        0,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        25,
+        35
+      ],
+      "merge_map": {
+        "2": 0,
+        "5": 0,
+        "3": 0,
+        "1": 4,
+        "15": 0,
+        "17": 4,
+        "16": 7,
+        "12": 13,
+        "14": 13,
+        "9": 10,
+        "22": 23,
+        "21": 23,
+        "20": 23,
+        "18": 23,
+        "19": 23,
+        "31": 30,
+        "32": 30,
+        "33": 35,
+        "34": 25,
+        "24": 25,
+        "26": 35,
+        "27": 25,
+        "29": 25
+      },
+      "runtime_ms": 0.6012,
+      "fact_families_represented": 10
+    }
+  ],
+  "recommended_operating_point": {
+    "epsilon": 1.05,
+    "num_segments_total": 36,
+    "num_segments_kept": 15,
+    "num_anchors": 9,
+    "original_tokens": 673,
+    "compressed_tokens": 265,
+    "token_compression_ratio": 0.60624,
+    "segment_retention_ratio": 0.41667,
+    "semantic_cosine_fidelity": 0.92666,
+    "segment_coverage_fidelity": 0.75227,
+    "query_relevance_before": 0.59643,
+    "query_relevance_after": 0.67113,
+    "kept_indices": [
+      0,
+      3,
+      6,
+      7,
+      8,
+      10,
+      11,
+      13,
+      23,
+      25,
+      27,
+      28,
+      29,
+      30,
+      35
+    ],
+    "pruned_indices": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      24,
+      26,
+      31,
+      32,
+      33,
+      34
+    ],
+    "anchor_indices": [
+      0,
+      6,
+      7,
+      8,
+      10,
+      11,
+      13,
+      25,
+      35
+    ],
+    "merge_map": {
+      "2": 0,
+      "5": 0,
+      "4": 3,
+      "1": 3,
+      "15": 0,
+      "17": 3,
+      "16": 7,
+      "12": 13,
+      "14": 13,
+      "9": 10,
+      "22": 23,
+      "21": 23,
+      "20": 23,
+      "18": 23,
+      "19": 23,
+      "31": 30,
+      "32": 30,
+      "33": 35,
+      "34": 25,
+      "24": 25,
+      "26": 35
+    },
+    "runtime_ms": 0.6533,
+    "fact_families_represented": 10
+  },
+  "viz_payload": {
+    "segments": [
+      "The Traveling Salesperson Problem seeks a minimum-cost closed route that visits every vertex exactly once.",
+      "A TSP solution is a Hamiltonian cycle with the smallest total edge cost.",
+      "Traveling salesperson optimization minimizes the length of a tour through all vertices and back to its starting point.",
+      "Held-Karp dynamic programming solves TSP in O(n^2 2^n) time by storing optimal paths over vertex subsets.",
+      "Subset dynamic programming gives an exact TSP algorithm with O(n^2 2^n) running time.",
+      "The Held-Karp recurrence reuses optimal partial tours indexed by a visited subset and a final vertex.",
+      "A minimum spanning tree connects every vertex without cycles and minimizes total edge weight.",
+      "An MST is a minimum-weight connected acyclic spanning subgraph.",
+      "For a connected graph with n vertices, a minimum spanning tree contains n minus one edges.",
+      "Dense Prim selects the cheapest vertex connection at each step and runs in O(n^2) time.",
+      "On an adjacency matrix, Prim constructs a minimum spanning tree using quadratic time.",
+      "Prim grows a spanning tree by repeatedly adding a minimum-weight edge across the visited-unvisited cut.",
+      "Kruskal sorts edges by weight and accepts an edge when its endpoints belong to different components.",
+      "Kruskal's minimum spanning tree algorithm uses a disjoint-set structure to reject edges that would create cycles.",
+      "Sorting m edges dominates Kruskal's O(m log m) running time.",
+      "For a complete nonnegative symmetric metric graph, the MST preorder tour costs at most twice the optimal TSP tour.",
+      "Doubling an MST gives a closed walk, and triangle inequality allows repeated vertices to be shortcut without increasing cost.",
+      "The metric TSP two-approximation follows from the inequalities MST weight at most OPT and preorder-tour cost at most twice MST weight.",
+      "Cosine dissimilarity between unit vectors is one minus their dot product and can violate triangle inequality.",
+      "At angles zero, forty-five and ninety degrees, cosine dissimilarity has a two-hop sum of about 0.586 and direct distance one.",
+      "Cosine dissimilarity equals half the squared Euclidean distance between normalized vectors, so it need not be a metric.",
+      "Chordal distance between normalized vectors equals their Euclidean distance and satisfies triangle inequality.",
+      "For unit vectors, chordal distance is the square root of twice cosine dissimilarity.",
+      "Taking the square root of twice cosine dissimilarity preserves neighbor ranking while yielding chordal metric geometry.",
+      "Extractive prompt compression retains selected portions of input text before a language model processes the prompt.",
+      "Removing repeated input passages can reduce the number of prompt tokens without changing the tokenizer vocabulary.",
+      "A segment-selection compressor changes the text supplied to a fixed tokenizer rather than retraining its vocabulary.",
+      "Speculative decoding proposes candidate tokens and verifies them with a target language model.",
+      "Acceptance and correction are essential to preserving the target distribution in exact speculative sampling.",
+      "Draft-token verification can evaluate several candidate positions in parallel before committing accepted tokens.",
+      "An autoregressive path probability is the product of conditional next-token probabilities along that path.",
+      "A candidate token has a probability conditioned on its preceding token history.",
+      "The same token can have different next-token probabilities after different prefixes.",
+      "Token count and downstream task performance are different evaluation quantities.",
+      "Reducing the number of input tokens alone does not establish that downstream answer quality is preserved.",
+      "A useful compression evaluation measures both the retained token budget and performance on the downstream task."
+    ],
+    "s2_coords": [
+      [
+        -0.6098,
+        -0.30229,
+        0.73265
+      ],
+      [
+        -0.73538,
+        -0.53504,
+        0.41586
+      ],
+      [
+        -0.56476,
+        -0.23538,
+        0.79097
+      ],
+      [
+        -0.37521,
+        -0.66436,
+        0.64641
+      ],
+      [
+        -0.20037,
+        -0.71189,
+        0.6731
+      ],
+      [
+        -0.49249,
+        -0.59609,
+        0.63413
+      ],
+      [
+        -0.8249,
+        -0.05802,
+        -0.5623
+      ],
+      [
+        -0.9124,
+        0.09818,
+        -0.39736
+      ],
+      [
+        -0.70838,
+        -0.00496,
+        -0.70582
+      ],
+      [
+        -0.82344,
+        -0.56094,
+        -0.08535
+      ],
+      [
+        -0.84284,
+        -0.1876,
+        -0.5044
+      ],
+      [
+        -0.71664,
+        -0.16439,
+        -0.67779
+      ],
+      [
+        -0.85967,
+        -0.05111,
+        -0.50829
+      ],
+      [
+        -0.72444,
+        -0.16909,
+        -0.66828
+      ],
+      [
+        -0.82789,
+        -0.14976,
+        -0.54053
+      ],
+      [
+        -0.54976,
+        -0.23739,
+        0.80088
+      ],
+      [
+        -0.87055,
+        0.24983,
+        0.42394
+      ],
+      [
+        -0.34395,
+        -0.24417,
+        0.90668
+      ],
+      [
+        0.24711,
+        0.96505,
+        0.08726
+      ],
+      [
+        -0.00278,
+        0.95711,
+        0.2897
+      ],
+      [
+        0.1815,
+        0.96438,
+        0.19241
+      ],
+      [
+        -0.05579,
+        0.99843,
+        -0.00561
+      ],
+      [
+        0.10369,
+        0.99238,
+        0.06661
+      ],
+      [
+        -0.06417,
+        0.9937,
+        0.09188
+      ],
+      [
+        0.88882,
+        -0.20933,
+        -0.40764
+      ],
+      [
+        0.94568,
+        -0.16983,
+        -0.27722
+      ],
+      [
+        0.95063,
+        -0.18832,
+        -0.24667
+      ],
+      [
+        0.9185,
+        -0.34868,
+        -0.1865
+      ],
+      [
+        0.92523,
+        -0.34502,
+        -0.15783
+      ],
+      [
+        0.86536,
+        -0.433,
+        -0.25231
+      ],
+      [
+        0.67165,
+        -0.54806,
+        0.49852
+      ],
+      [
+        0.8751,
+        -0.48048,
+        0.05774
+      ],
+      [
+        0.92314,
+        -0.38428,
+        0.01213
+      ],
+      [
+        0.95724,
+        -0.28855,
+        0.02075
+      ],
+      [
+        0.91112,
+        -0.1217,
+        -0.39376
+      ],
+      [
+        0.93053,
+        -0.31512,
+        -0.18658
+      ]
+    ],
+    "mst_edges": [
+      [
+        0,
+        2,
+        0.61638
+      ],
+      [
+        2,
+        5,
+        0.93964
+      ],
+      [
+        3,
+        5,
+        0.88339
+      ],
+      [
+        3,
+        4,
+        0.68055
+      ],
+      [
+        5,
+        15,
+        0.94883
+      ],
+      [
+        15,
+        17,
+        0.63194
+      ],
+      [
+        15,
+        16,
+        0.91218
+      ],
+      [
+        7,
+        16,
+        0.94449
+      ],
+      [
+        6,
+        7,
+        0.87486
+      ],
+      [
+        6,
+        8,
+        0.69386
+      ],
+      [
+        6,
+        13,
+        0.78317
+      ],
+      [
+        6,
+        10,
+        0.85691
+      ],
+      [
+        10,
+        11,
+        0.82729
+      ],
+      [
+        12,
+        13,
+        0.90981
+      ],
+      [
+        12,
+        14,
+        0.80656
+      ],
+      [
+        9,
+        10,
+        0.94273
+      ],
+      [
+        1,
+        4,
+        0.9547
+      ],
+      [
+        16,
+        23,
+        1.13299
+      ],
+      [
+        22,
+        23,
+        0.77647
+      ],
+      [
+        21,
+        22,
+        0.78532
+      ],
+      [
+        20,
+        22,
+        0.83609
+      ],
+      [
+        18,
+        20,
+        0.74561
+      ],
+      [
+        18,
+        19,
+        0.94184
+      ],
+      [
+        5,
+        30,
+        1.19045
+      ],
+      [
+        30,
+        31,
+        0.9118
+      ],
+      [
+        31,
+        32,
+        0.8405
+      ],
+      [
+        27,
+        31,
+        0.98325
+      ],
+      [
+        29,
+        31,
+        1.03041
+      ],
+      [
+        32,
+        33,
+        1.03786
+      ],
+      [
+        33,
+        35,
+        0.90358
+      ],
+      [
+        33,
+        34,
+        1.00588
+      ],
+      [
+        25,
+        34,
+        0.96852
+      ],
+      [
+        24,
+        25,
+        0.86967
+      ],
+      [
+        24,
+        26,
+        0.99905
+      ],
+      [
+        27,
+        28,
+        1.16324
+      ]
+    ],
+    "anchor_indices": [
+      0,
+      6,
+      7,
+      8,
+      10,
+      11,
+      13,
+      25,
+      35
+    ],
+    "kept_indices": [
+      0,
+      3,
+      6,
+      7,
+      8,
+      10,
+      11,
+      13,
+      23,
+      25,
+      27,
+      28,
+      29,
+      30,
+      35
+    ],
+    "pruned_indices": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      24,
+      26,
+      31,
+      32,
+      33,
+      34
+    ],
+    "merge_map": {
+      "2": 0,
+      "5": 0,
+      "4": 3,
+      "1": 3,
+      "15": 0,
+      "17": 3,
+      "16": 7,
+      "12": 13,
+      "14": 13,
+      "9": 10,
+      "22": 23,
+      "21": 23,
+      "20": 23,
+      "18": 23,
+      "19": 23,
+      "31": 30,
+      "32": 30,
+      "33": 35,
+      "34": 25,
+      "24": 25,
+      "26": 35
+    },
+    "operating_epsilon": 1.05
+  },
+  "bpe_fertility_comparison": {
+    "tokenizer": "cl100k_base",
+    "before": {
+      "tokenizer": "cl100k_base",
+      "num_words": 537,
+      "num_tokens": 673,
+      "fertility_tokens_per_word": 1.25326,
+      "chars_per_token": 5.46657,
+      "unique_token_ratio": 0.48737
+    },
+    "after": {
+      "tokenizer": "cl100k_base",
+      "num_words": 216,
+      "num_tokens": 265,
+      "fertility_tokens_per_word": 1.22685,
+      "chars_per_token": 5.79623,
+      "unique_token_ratio": 0.69434
+    },
+    "token_reduction_ratio": 0.60624,
+    "word_reduction_ratio": 0.59777,
+    "fertility_delta": -0.02641
+  },
+  "dataset": {
+    "name": "Controlled algorithm-and-inference corpus",
+    "revision": "2026-11-30-fact-audit",
+    "description": "Controlled corpus of source-checked statements in twelve topic families, with three statements per family. Family coverage counts topics represented by at least one retained statement.",
+    "query": "How can minimum spanning trees organize normalized embeddings to reduce redundant prompt segments and token candidates?",
+    "timestamp_utc": "2026-11-30T21:29:09.518747+00:00",
+    "source_sha256": "07e6bacc1a7d62ef22a97b11008506a917b2def9544b41e363ce94cc54d458d8"
+  }
+}

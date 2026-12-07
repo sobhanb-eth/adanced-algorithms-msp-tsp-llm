@@ -1,0 +1,22 @@
+{
+  "reference_run": {
+    "timestamp_utc": "2026-11-29T23:23:03.227868+00:00",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 26 Model 36 Stepping 0, AuthenticAMD",
+    "python_version": "3.12.8",
+    "torch_version": "2.14.1+cu126",
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "gpu_vram_gb": 8.0
+  },
+  "sources": {
+    "benchmark_bertscore.json": "e2e45529f4ae7fc03b9c9be7011436ecaad063e49a81197fdfeacf9b063714ff",
+    "benchmark_classical.json": "ee58b2c0dd46409cfc1c226cdb17cae75ea9632628870c2040652141be991d6e",
+    "benchmark_corpus_compression.json": "8110b9572067e22f166dcc5dfaa08a6ffe14a0d527ab66d34fb90aa2c42b0afc",
+    "benchmark_graphs.json": "7f77b7f5803192096a8d23f4265d2605f8f515ae1bda74fd427ca52f6782a7e0",
+    "benchmark_metrics.json": "c9feb555f1cf3cdb5eed3da28696d7be75a348eb5dd5194b8bd331c35da902f8",
+    "benchmark_summary.json": "d5c3ba0b06305f08a3cb42d1aefa5fdedc7d1dd95369d8940b84d024e060b37b",
+    "benchmark_token_pruning.json": "cdc35e1c943725a2f85aef2b76bad70afe15c0e3df18cb963f222a9eed6ca566"
+  }
+}

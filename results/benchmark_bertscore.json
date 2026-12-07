@@ -1,0 +1,158 @@
+{
+  "model": "bert-base-uncased",
+  "layer": 9,
+  "device": "cuda",
+  "protocol": "Segment-encoded non-special token contextual embeddings (bert-base-uncased layer 9, L2-normalized) with exact Zhang et al. (ICLR 2020) greedy cosine Precision/Recall/F1 across all 36 segments (zero 512-token truncation), plus per-segment representative BERTScore F1 and exact word-level ROUGE-L F1.",
+  "operating_point": {
+    "epsilon": 1.05,
+    "num_segments_kept": 15,
+    "compressed_tokens": 265,
+    "token_compression_ratio": 0.60624,
+    "centroid_cosine": 0.92666,
+    "bertscore_precision": 1.0,
+    "bertscore_recall": 0.825288,
+    "bertscore_f1": 0.904283,
+    "mean_rep_bertscore_f1": 0.766963,
+    "rouge_l_f1": 0.575758
+  },
+  "sweep": [
+    {
+      "epsilon": 0.0,
+      "num_segments_kept": 36,
+      "compressed_tokens": 673,
+      "token_compression_ratio": 0.0,
+      "centroid_cosine": 1.0,
+      "bertscore_precision": 1.0,
+      "bertscore_recall": 1.0,
+      "bertscore_f1": 1.0,
+      "mean_rep_bertscore_f1": 1.0,
+      "rouge_l_f1": 1.0
+    },
+    {
+      "epsilon": 0.55,
+      "num_segments_kept": 36,
+      "compressed_tokens": 673,
+      "token_compression_ratio": 0.0,
+      "centroid_cosine": 1.0,
+      "bertscore_precision": 1.0,
+      "bertscore_recall": 1.0,
+      "bertscore_f1": 1.0,
+      "mean_rep_bertscore_f1": 1.0,
+      "rouge_l_f1": 1.0
+    },
+    {
+      "epsilon": 0.7,
+      "num_segments_kept": 33,
+      "compressed_tokens": 602,
+      "token_compression_ratio": 0.1055,
+      "centroid_cosine": 0.99438,
+      "bertscore_precision": 1.0,
+      "bertscore_recall": 0.976844,
+      "bertscore_f1": 0.988287,
+      "mean_rep_bertscore_f1": 0.973725,
+      "rouge_l_f1": 0.946779
+    },
+    {
+      "epsilon": 0.85,
+      "num_segments_kept": 29,
+      "compressed_tokens": 535,
+      "token_compression_ratio": 0.20505,
+      "centroid_cosine": 0.99027,
+      "bertscore_precision": 1.0,
+      "bertscore_recall": 0.957579,
+      "bertscore_f1": 0.97833,
+      "mean_rep_bertscore_f1": 0.935575,
+      "rouge_l_f1": 0.891945
+    },
+    {
+      "epsilon": 0.95,
+      "num_segments_kept": 23,
+      "compressed_tokens": 410,
+      "token_compression_ratio": 0.39079,
+      "centroid_cosine": 0.97502,
+      "bertscore_precision": 1.0,
+      "bertscore_recall": 0.904751,
+      "bertscore_f1": 0.949994,
+      "mean_rep_bertscore_f1": 0.85537,
+      "rouge_l_f1": 0.765864
+    },
+    {
+      "epsilon": 1.05,
+      "num_segments_kept": 15,
+      "compressed_tokens": 265,
+      "token_compression_ratio": 0.60624,
+      "centroid_cosine": 0.92666,
+      "bertscore_precision": 1.0,
+      "bertscore_recall": 0.825288,
+      "bertscore_f1": 0.904283,
+      "mean_rep_bertscore_f1": 0.766963,
+      "rouge_l_f1": 0.575758
+    },
+    {
+      "epsilon": 1.15,
+      "num_segments_kept": 13,
+      "compressed_tokens": 230,
+      "token_compression_ratio": 0.65825,
+      "centroid_cosine": 0.90906,
+      "bertscore_precision": 1.0,
+      "bertscore_recall": 0.800439,
+      "bertscore_f1": 0.88916,
+      "mean_rep_bertscore_f1": 0.739032,
+      "rouge_l_f1": 0.51774
+    }
+  ],
+  "ordering_controls": [
+    {
+      "epsilon": 1.05,
+      "method": "document_order",
+      "segments": 15,
+      "tokens": 265,
+      "max_cover_radius": 1.0252532974860562,
+      "fact_families_represented": 10,
+      "bertscore_precision": 1.0,
+      "bertscore_recall": 0.826474,
+      "bertscore_f1": 0.904994,
+      "mean_best_rep_bertscore_f1": 0.784947,
+      "rouge_l_f1": 0.575758
+    },
+    {
+      "epsilon": 1.05,
+      "method": "query_order",
+      "segments": 16,
+      "tokens": 287,
+      "max_cover_radius": 1.0252532974860562,
+      "fact_families_represented": 11,
+      "bertscore_precision": 1.0,
+      "bertscore_recall": 0.84571,
+      "bertscore_f1": 0.916406,
+      "mean_best_rep_bertscore_f1": 0.791115,
+      "rouge_l_f1": 0.605686
+    },
+    {
+      "epsilon": 1.05,
+      "method": "query_top_k_matched_segments",
+      "segments": 15,
+      "tokens": 252,
+      "max_cover_radius": 1.2315659235162126,
+      "fact_families_represented": 9,
+      "bertscore_precision": 1.0,
+      "bertscore_recall": 0.774831,
+      "bertscore_f1": 0.873132,
+      "mean_best_rep_bertscore_f1": 0.747067,
+      "rouge_l_f1": 0.566709
+    },
+    {
+      "epsilon": 1.05,
+      "method": "mst_dfs",
+      "segments": 15,
+      "tokens": 265,
+      "max_cover_radius": 1.0252532974860562,
+      "fact_families_represented": 10,
+      "bertscore_precision": 1.0,
+      "bertscore_recall": 0.825288,
+      "bertscore_f1": 0.904283,
+      "mean_best_rep_bertscore_f1": 0.780994,
+      "rouge_l_f1": 0.575758
+    }
+  ]
+}

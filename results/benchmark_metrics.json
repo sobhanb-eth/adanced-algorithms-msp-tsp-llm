@@ -1,0 +1,248 @@
+{
+  "synthetic_hypersphere": {
+    "source": "synthetic_hypersphere",
+    "num_points": 150,
+    "embedding_dim": 384,
+    "counterexample_45_45_90": {
+      "vectors": {
+        "u": [
+          1.0,
+          0.0
+        ],
+        "v": [
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "w": [
+          0.0,
+          1.0
+        ]
+      },
+      "angles_deg": {
+        "u_v": 45.0,
+        "v_w": 45.0,
+        "u_w": 90.0
+      },
+      "metrics": {
+        "cosine": {
+          "d_uv": 0.292893,
+          "d_vw": 0.292893,
+          "d_uw": 1.0,
+          "d_uv_plus_d_vw": 0.585786,
+          "excess_d_uw_minus_sum": 0.414214,
+          "stretch_ratio": 1.707107,
+          "violates_triangle_inequality": true
+        },
+        "chordal": {
+          "d_uv": 0.765367,
+          "d_vw": 0.765367,
+          "d_uw": 1.414214,
+          "d_uv_plus_d_vw": 1.530734,
+          "excess_d_uw_minus_sum": -0.11652,
+          "stretch_ratio": 0.92388,
+          "violates_triangle_inequality": false
+        },
+        "geodesic": {
+          "d_uv": 0.25,
+          "d_vw": 0.25,
+          "d_uw": 0.5,
+          "d_uv_plus_d_vw": 0.5,
+          "excess_d_uw_minus_sum": 0.0,
+          "stretch_ratio": 1.0,
+          "violates_triangle_inequality": false
+        }
+      }
+    },
+    "semicircle_bound_stress_test": {
+      "num_nodes": 10,
+      "results": {
+        "cosine": {
+          "mst_weight": 0.542766,
+          "opt_cost": 1.992259,
+          "approx_cost": 2.542766,
+          "approx_to_mst_ratio": 4.684826,
+          "approx_to_opt_ratio": 1.276323,
+          "breaks_2x_mst_bound": true,
+          "breaks_2x_opt_bound": false
+        },
+        "chordal": {
+          "mst_weight": 3.125667,
+          "opt_cost": 5.125667,
+          "approx_cost": 5.125667,
+          "approx_to_mst_ratio": 1.639863,
+          "approx_to_opt_ratio": 1.0,
+          "breaks_2x_mst_bound": false,
+          "breaks_2x_opt_bound": false
+        },
+        "geodesic": {
+          "mst_weight": 1.0,
+          "opt_cost": 2.0,
+          "approx_cost": 2.0,
+          "approx_to_mst_ratio": 2.0,
+          "approx_to_opt_ratio": 1.0,
+          "breaks_2x_mst_bound": false,
+          "breaks_2x_opt_bound": false
+        }
+      }
+    },
+    "audits": {
+      "cosine": {
+        "num_points": 150,
+        "triples_checked": 294030,
+        "exhaustive": false,
+        "violations": 977,
+        "violation_rate": 0.003323,
+        "max_excess": 0.059189,
+        "max_stretch_ratio": 1.27208,
+        "worst_triple": {
+          "i": 147,
+          "j": 14,
+          "k": 104,
+          "d_ij": 0.112205,
+          "d_jk": 0.105339,
+          "d_ik": 0.276734,
+          "excess": 0.059189
+        }
+      },
+      "chordal": {
+        "num_points": 150,
+        "triples_checked": 294030,
+        "exhaustive": false,
+        "violations": 0,
+        "violation_rate": 0.0,
+        "max_excess": 0.0,
+        "max_stretch_ratio": 1.0,
+        "worst_triple": null
+      },
+      "geodesic": {
+        "num_points": 150,
+        "triples_checked": 294030,
+        "exhaustive": false,
+        "violations": 0,
+        "violation_rate": 0.0,
+        "max_excess": 0.0,
+        "max_stretch_ratio": 1.0,
+        "worst_triple": null
+      }
+    }
+  },
+  "real_corpus_embeddings": {
+    "source": "real_embeddings",
+    "num_points": 36,
+    "embedding_dim": 384,
+    "counterexample_45_45_90": {
+      "vectors": {
+        "u": [
+          1.0,
+          0.0
+        ],
+        "v": [
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "w": [
+          0.0,
+          1.0
+        ]
+      },
+      "angles_deg": {
+        "u_v": 45.0,
+        "v_w": 45.0,
+        "u_w": 90.0
+      },
+      "metrics": {
+        "cosine": {
+          "d_uv": 0.292893,
+          "d_vw": 0.292893,
+          "d_uw": 1.0,
+          "d_uv_plus_d_vw": 0.585786,
+          "excess_d_uw_minus_sum": 0.414214,
+          "stretch_ratio": 1.707107,
+          "violates_triangle_inequality": true
+        },
+        "chordal": {
+          "d_uv": 0.765367,
+          "d_vw": 0.765367,
+          "d_uw": 1.414214,
+          "d_uv_plus_d_vw": 1.530734,
+          "excess_d_uw_minus_sum": -0.11652,
+          "stretch_ratio": 0.92388,
+          "violates_triangle_inequality": false
+        },
+        "geodesic": {
+          "d_uv": 0.25,
+          "d_vw": 0.25,
+          "d_uw": 0.5,
+          "d_uv_plus_d_vw": 0.5,
+          "excess_d_uw_minus_sum": 0.0,
+          "stretch_ratio": 1.0,
+          "violates_triangle_inequality": false
+        }
+      }
+    },
+    "semicircle_bound_stress_test": {
+      "num_nodes": 10,
+      "results": {
+        "cosine": {
+          "mst_weight": 0.542766,
+          "opt_cost": 1.992259,
+          "approx_cost": 2.542766,
+          "approx_to_mst_ratio": 4.684826,
+          "approx_to_opt_ratio": 1.276323,
+          "breaks_2x_mst_bound": true,
+          "breaks_2x_opt_bound": false
+        },
+        "chordal": {
+          "mst_weight": 3.125667,
+          "opt_cost": 5.125667,
+          "approx_cost": 5.125667,
+          "approx_to_mst_ratio": 1.639863,
+          "approx_to_opt_ratio": 1.0,
+          "breaks_2x_mst_bound": false,
+          "breaks_2x_opt_bound": false
+        },
+        "geodesic": {
+          "mst_weight": 1.0,
+          "opt_cost": 2.0,
+          "approx_cost": 2.0,
+          "approx_to_mst_ratio": 2.0,
+          "approx_to_opt_ratio": 1.0,
+          "breaks_2x_mst_bound": false,
+          "breaks_2x_opt_bound": false
+        }
+      }
+    },
+    "audits": {
+      "cosine": {
+        "num_points": 36,
+        "triples_checked": 42840,
+        "exhaustive": true,
+        "violations": 0,
+        "violation_rate": 0.0,
+        "max_excess": 0.0,
+        "max_stretch_ratio": 1.0,
+        "worst_triple": null
+      },
+      "chordal": {
+        "num_points": 36,
+        "triples_checked": 42840,
+        "exhaustive": true,
+        "violations": 0,
+        "violation_rate": 0.0,
+        "max_excess": 0.0,
+        "max_stretch_ratio": 1.0,
+        "worst_triple": null
+      },
+      "geodesic": {
+        "num_points": 36,
+        "triples_checked": 42840,
+        "exhaustive": true,
+        "violations": 0,
+        "violation_rate": 0.0,
+        "max_excess": 0.0,
+        "max_stretch_ratio": 1.0,
+        "worst_triple": null
+      }
+    }
+  }
+}

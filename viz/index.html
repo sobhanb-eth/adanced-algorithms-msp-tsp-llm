@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A live visual defense of minimum spanning trees, metric TSP and language-model candidate selection by Sobhan Bahrami.">
+  <title>Metric Graph Optimization · Sobhan Bahrami</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="presentation.css?v=20">
+  <script defer src="three.min.js"></script>
+  <script defer src="vendor/gsap-3.15.1.min.js"></script>
+  <script defer src="reference-data.js?v=7"></script>
+  <script defer src="graph-stage.js?v=6"></script>
+  <script defer src="corpus-lesson.js?v=5"></script>
+  <script defer src="evidence-plots.js?v=3"></script>
+  <script defer src="story-film.js?v=4"></script>
+  <script defer src="presentation.js?v=17"></script>
+</head>
+<body>
+  <a class="skip" href="#talk">Skip to presentation</a>
+  <div class="deck">
+    <header class="masthead">
+      <div class="identity">
+        <img src="../paper/course_report/assets/UFAR_Logo.png" alt="UFAR" width="57" height="32">
+        <img src="../paper/course_report/assets/Universite_de_Toulouse.png" alt="Université de Toulouse" width="84" height="32">
+      </div>
+      <p class="course">Advanced Algorithms <span>·</span> Master’s in AI</p>
+      <button class="utility" id="fullscreen" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+        <span>Present</span>
+      </button>
+    </header>
+
+    <nav class="chapters" aria-label="Talk chapters">
+      <a href="#intro" aria-current="step"><span>01</span> Overview</a>
+      <a href="#tour"><span>02</span> TSP &amp; MST</a>
+      <a href="#distance"><span>03</span> Distance</a>
+      <a href="#corpus"><span>04</span> Compression</a>
+      <a href="#pruning"><span>05</span> Pruning</a>
+      <a href="#evidence"><span>06</span> Evidence</a>
+      <a href="#story"><span>07</span> Story Film</a>
+    </nav>
+
+    <main id="talk" class="layout" tabindex="-1">
+      <noscript><p>Enable JavaScript to use the interactive diagrams. <a href="../paper/course_report/AA_M1_SobhanBahrami.pdf">Read the course report</a>.</p></noscript>
+      <div class="narrative">
+        <section id="intro" class="chapter cover" aria-labelledby="intro-title">
+          <h1 id="intro-title" tabindex="-1">Metric Graph<br>Optimization<br><em>in Language Models</em></h1>
+          <p class="lede">How classical Minimum Spanning Trees and metric geometry cut redundant prompt tokens and speculative token paths.</p>
+          <ol class="story-route" aria-label="Talk roadmap">
+            <li><strong>Classical TSP &amp; Prim’s MST</strong><span>Exact TSP hits O(n!). Prim’s MST + DFS preorder guarantees a 2× tour when the triangle inequality holds.</span></li>
+            <li><strong>Chordal metric repair</strong><span>Raw cosine breaks the 2× TSP bound at n = 18 (2.054×). Chordal distance restores strict metricity on LLM embeddings.</span></li>
+            <li><strong>Two MST engines in LLMs</strong><span>Same Prim MST + DFS preorder compresses corpora (−60.62% BPE); same Prim MST cut at ε prunes token trees (3.19× / 2.66×).</span></li>
+          </ol>
+          <div class="cover-cta">
+            <button type="button" class="primary story-launch" id="launch-story">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>
+              <span>Watch 84s Explainer Film</span>
+            </button>
+          </div>
+          <div class="signature">
+            <strong>Sobhan Bahrami</strong>
+            <span>Course defense · UFAR &amp; Université de Toulouse</span>
+          </div>
+        </section>
+
+        <section id="tour" class="chapter" aria-labelledby="tour-title" hidden>
+          <h2 id="tour-title" tabindex="-1">From points<br>to a tour.</h2>
+          <p class="lede">TSP asks for the shortest closed tour. A minimum spanning tree connects all points at minimum cost. Walk the tree, then skip repeats.</p>
+          <fieldset class="choices" id="tour-steps">
+            <legend>Build the route</legend>
+            <label><input type="radio" name="tour-step" value="scaling" checked>Scaling</label>
+            <label><input type="radio" name="tour-step" value="points">Complete graph</label>
+            <label><input type="radio" name="tour-step" value="tree">Prim MST</label>
+            <label><input type="radio" name="tour-step" value="tour">Shortcut tour</label>
+          </fieldset>
+          <div class="tour-actions" id="tour-actions" hidden>
+            <label class="toggle-control" for="show-opt"><input type="checkbox" id="show-opt" checked> Show exact Held–Karp OPT</label>
+            <button type="button" class="chip-btn" id="randomize-cities">Random 10 cities</button>
+            <button type="button" class="chip-btn" id="reset-cities" hidden>Report 10-city graph</button>
+          </div>
+          <div class="formula" aria-label="Metric TSP approximation bound">
+            <math display="block"><mrow><mi>w</mi><mo>(</mo><mi>H</mi><mo>)</mo><mo>≤</mo><mn>2</mn><mi>w</mi><mo>(</mo><mi>T</mi><mo>)</mo><mo>≤</mo><mn>2</mn><mi>w</mi><mo>(</mo><mi mathvariant="normal">OPT</mi><mo>)</mo></mrow></math>
+            <span><i>T</i> is the tree and <i>H</i> is the shortcut tour.</span>
+          </div>
+          <p class="result" id="tour-result" aria-live="polite"></p>
+          <p class="story-bridge" id="tour-bridge">Next, check which distance rule makes the shortcut safe.</p>
+        </section>
+
+        <section id="distance" class="chapter" aria-labelledby="distance-title" hidden>
+          <h2 id="distance-title" tabindex="-1">Why distance<br>matters.</h2>
+          <p class="lede">In TSP, a shortcut should cost no more than the two hops it replaces. Try both rules on the same three points.</p>
+          <fieldset class="choices" id="distance-mode">
+            <legend>Test the triangle inequality</legend>
+            <label><input type="radio" name="distance-mode" value="triangle" checked>3-point triangle</label>
+            <label><input type="radio" name="distance-mode" value="semicircle">n-point TSP breakdown</label>
+          </fieldset>
+          <fieldset class="choices" id="metrics">
+            <legend>Change what the diagram measures</legend>
+            <label><input type="radio" name="metric" value="cosine" checked>Cosine</label>
+            <label><input type="radio" name="metric" value="chordal">Chordal</label>
+          </fieldset>
+          <div class="range" id="angle-control">
+            <label for="angle">Angle per hop</label>
+            <output id="angle-value" for="angle">45°</output>
+            <input id="angle" type="range" min="15" max="90" value="45" step="1">
+          </div>
+          <div class="range" id="semicircle-control" hidden>
+            <label for="semicircle-n">Vectors on semicircle (n)</label>
+            <output id="semicircle-n-value" for="semicircle-n">18</output>
+            <input id="semicircle-n" type="range" min="4" max="18" value="18" step="2">
+          </div>
+          <div class="formula metric-formula">
+            <math id="cosine-formula" display="block"><mrow><mi>δ</mi><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo>·</mo><mi>v</mi></mrow></math>
+            <math id="chordal-formula" display="block" hidden><mrow><mi>d</mi><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo><mo>=</mo><msqrt><mrow><mn>2</mn><mo>(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo>·</mo><mi>v</mi><mo>)</mo></mrow></msqrt></mrow></math>
+            <span><i>u</i> and <i>v</i> are unit vectors.</span>
+          </div>
+          <p class="result" id="metric-result" aria-live="polite"></p>
+          <p class="story-bridge">Same neighbor ranking. Chordal also guarantees the triangle inequality.</p>
+        </section>
+
+        <section id="corpus" class="chapter" aria-labelledby="corpus-title" hidden>
+
+          <h2 id="corpus-title" tabindex="-1">Fewer prompt tokens.</h2>
+          <p class="chapter-purpose">Corpus compression</p>
+          <div id="corpus-lessons">
+            <div data-lesson="0">
+              <p class="lede">Replace the cities with text segments. MiniLM maps each segment to a 384-dimensional vector, then we scale it to unit length.</p>
+              <div class="formula">
+                <math display="block"><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mi>f</mi><mo>(</mo><msub><mi>s</mi><mi>i</mi></msub><mo>)</mo></mrow><mrow><mo>‖</mo><mi>f</mi><mo>(</mo><msub><mi>s</mi><mi>i</mi></msub><mo>)</mo><msub><mo>‖</mo><mn>2</mn></msub></mrow></mfrac></mrow></math>
+                <span><i>f</i> is the MiniLM encoder for segment <i>s</i><sub>i</sub>.</span>
+              </div>
+              <p class="lesson-sample" id="embed-example"></p>
+            </div>
+            <div data-lesson="1" hidden>
+              <p class="lede">Reuse Prim’s algorithm from TSP. The 35 edges connect all 36 segments. The tree gives us a depth-first order for testing which segments to keep.</p>
+              <div class="formula">
+                <math display="block"><mrow><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msqrt><mrow><mn>2</mn><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub><mo>·</mo><msub><mi>x</mi><mi>j</mi></msub><mo>)</mo></mrow></msqrt></mrow></math>
+                <span>Edge weights are chordal distances in 384 dimensions.</span>
+              </div>
+            </div>
+            <div data-lesson="2" hidden>
+              <p class="lede">Gold points are protected. Keep the first and last segments, then fill the nine-anchor budget with the highest query cosine scores.</p>
+              <div class="formula">
+                <math display="block"><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><msub><mi>x</mi><mi>i</mi></msub><mo>·</mo><mi>q</mi></mrow></math>
+                <span><i>q</i> is the normalized query vector.</span>
+              </div>
+            </div>
+            <div data-lesson="3" hidden>
+              <p class="lede">Walk the 35-edge Prim MST in DFS order. Slide ε to prune segments within chordal distance ε of an already-kept representative — the full MST stays live.</p>
+              <div class="formula compact-formula">
+                <math display="block"><mrow><msub><mi>d</mi><mtext>min</mtext></msub><mo>=</mo><munder><mo>min</mo><mrow><mi>r</mi><mo>∈</mo><mi>K</mi></mrow></munder><mi>d</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><msub><mi>x</mi><mi>r</mi></msub><mo>)</mo></mrow></math>
+                <span>Omit if <i>d</i><sub>min</sub> ≤ ε. Keep it if <i>d</i><sub>min</sub> &gt; ε. <i>K</i> is the set kept so far.</span>
+              </div>
+              <div class="range">
+                <label for="corpus-radius">Cover radius ε</label>
+                <output id="corpus-value" for="corpus-radius"></output>
+                <input id="corpus-radius" type="range" min="0" step="1">
+              </div>
+              <div class="decision-examples" role="group" aria-label="Compare the same sentence at two radii">
+                <button type="button" data-example-radius="0.55">Keep example</button>
+                <button type="button" data-example-radius="0.70">Omit example</button>
+              </div>
+              <details class="inspect secondary-inspect">
+                <summary>Inspect another sentence</summary>
+                <label for="segment">Sentence in the recorded corpus</label>
+                <select id="segment"></select>
+              </details>
+            </div>
+            <div data-lesson="4" hidden>
+              <p class="lede">Rejoin the kept sentences in their original order. Run the same byte-pair encoding (BPE) tokenizer on both versions to measure how many prompt tokens the selection saves.</p>
+              <div class="formula">
+                <math display="block"><mrow><mtext>Savings</mtext><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>N</mi><mtext>kept</mtext></msub><msub><mi>N</mi><mtext>full</mtext></msub></mfrac></mrow></math>
+                <span><i>N</i> counts BPE tokens in the joined text.</span>
+              </div>
+              <p class="lesson-sample">Byte-pair encoding joins adjacent bytes or byte sequences using learned merge ranks.</p>
+              <button class="utility reset-radius" id="reported-radius" type="button" hidden>Show reported result at ε = 1.05</button>
+            </div>
+          </div>
+          <p class="implementation"><a href="../src/tsp_mst/corpus_compression.py">Implementation</a> <code id="corpus-implementation"></code></p>
+        </section>
+
+        <section id="pruning" class="chapter" aria-labelledby="pruning-title" hidden>
+          <h2 id="pruning-title" tabindex="-1">Score fewer branches.</h2>
+          <p class="chapter-purpose">More efficient generation</p>
+          <p class="lede">A chordal MST groups candidate tokens at each depth. Keep the highest-probability path per group, then time the scoring stage.</p>
+          <fieldset class="choices" id="models">
+            <legend>Compare models</legend>
+            <label><input type="radio" name="model" value="openai-community/gpt2" checked>GPT-2</label>
+            <label><input type="radio" name="model" value="Qwen/Qwen2.5-0.5B">Qwen 0.5B</label>
+          </fieldset>
+          <div class="range">
+            <label for="prune-radius">Pruning radius ε</label>
+            <output id="prune-value" for="prune-radius"></output>
+            <input id="prune-radius" type="range" min="0" step="1">
+          </div>
+          <div class="tour-actions">
+            <label class="toggle-control" for="show-mst-forest"><input type="checkbox" id="show-mst-forest" checked> Show per-depth Prim MST forest F<sub>ℓ</sub>(ε)</label>
+          </div>
+          <div class="formula compact-formula">
+            <math display="block"><mrow><msub><mi>p</mi><mtext>path</mtext></msub><mo>=</mo><munderover><mo>∏</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></munderover><mi>p</mi><mo>(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>∣</mo><mi>x</mi><mo>,</mo><msub><mi>y</mi><mrow><mo>&lt;</mo><mi>t</mi></mrow></msub><mo>)</mo></mrow></math>
+            <span><i>x</i> is the prompt. This score ranks paths within each MST component.</span>
+          </div>
+          <p class="result" id="token-detail" aria-live="polite"></p>
+          <p class="forest-summary" id="forest-summary" aria-live="polite"></p>
+        </section>
+
+        <section id="evidence" class="chapter" aria-labelledby="evidence-title" hidden>
+          <h2 id="evidence-title" tabindex="-1">What the evidence supports.</h2>
+          <p class="lede">The geometry gives us checkable guarantees. Compression and scoring expose trade-offs that depend on the data and model.</p>
+          <div class="evidence-thesis">
+            <p><strong>Compression</strong> MST and document order tied on token count at the selected radius, while MST covering outperformed query top-k by +3.1 BERTScore F1 (0.904 vs. 0.873).</p>
+            <p><strong>Candidate scoring</strong> Speed rose as retained probability mass fell. Full generation and answer quality remain open measurements.</p>
+          </div>
+          <button id="open-evidence" class="utility evidence-button" type="button">Open benchmark plots</button>
+        </section>
+
+        <section id="story" class="chapter story-chapter" aria-labelledby="story-title" hidden>
+          <div class="story-header-row">
+            <div>
+              <h2 id="story-title" tabindex="-1">84-second visual explainer film</h2>
+              <p class="story-lead">Plain-English demonstrations paired with genuine LaTeX proofs in Manim and high-definition Remotion motion — built for mixed audiences from first principles to GPU results.</p>
+            </div>
+            <div class="story-playback">
+              <button type="button" class="primary" id="story-play">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>
+                <span>Play 84s Film</span>
+              </button>
+              <button type="button" class="chip-btn" id="story-restart">Restart</button>
+              <button type="button" class="chip-btn" id="story-fullscreen">Fullscreen</button>
+            </div>
+          </div>
+
+          <div class="story-cinema" id="story-cinema">
+            <div class="story-video-wrap" id="story-stage">
+              <video
+                id="story-video"
+                class="story-video"
+                loading="lazy"
+                width="1920"
+                height="1080"
+                poster="assets/story_poster.png"
+                preload="metadata"
+                playsinline
+                muted
+                aria-label="84-second explainer film on Metric Graph Optimization in Language Models"
+              >
+                <source src="assets/metric_graph_explainer.mp4" type="video/mp4">
+                <source src="https://pub-d51a0b4e59aa48ff913b0a9387f9c3f9.r2.dev/tsp-mst-llm/metric_graph_explainer.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="story-formula-bar">
+              <div class="story-formula-meta">
+                <span class="story-engine-badge" id="story-engine-badge">1 Plain English · Remotion</span>
+                <div class="story-formula" id="story-formula">
+                  <math display="block"><mrow><msub><mi mathvariant="bold">x</mi><mi>i</mi></msub><mo>&#x2208;</mo><msup><mi mathvariant="double-struck">S</mi><mrow><mi>d</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msup><mo>,</mo><mspace width="0.8em"/><msub><mrow><mo>&#x2225;</mo><msub><mi mathvariant="bold">x</mi><mi>i</mi></msub><mo>&#x2225;</mo></mrow><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow></math>
+                </div>
+                <div class="story-fs-dock" id="story-fs-dock">
+                  <button type="button" class="story-fs-btn" id="story-fs-play">Play</button>
+                  <span class="story-fs-time" id="story-fs-time">0:00 / 1:24</span>
+                  <button type="button" class="story-fs-btn" id="story-fs-exit">Exit Fullscreen</button>
+                </div>
+              </div>
+              <p class="story-desc" id="story-desc" aria-live="polite">Plain-English intro: Byte-Pair Encoding merges letters into subword tokens, and embeddings place similar words close together on a unit sphere.</p>
+            </div>
+          </div>
+
+          <div class="story-controls" id="story-controls">
+            <div class="story-acts" id="story-acts" role="group" aria-label="Story acts">
+              <button type="button" data-act="0" aria-pressed="true">1 Plain English</button>
+              <button type="button" data-act="1" aria-pressed="false">2 TSP &amp; MST</button>
+              <button type="button" data-act="2" aria-pressed="false">3 Metric Repair</button>
+              <button type="button" data-act="3" aria-pressed="false">4 Corpus MST</button>
+              <button type="button" data-act="4" aria-pressed="false">5 Token Pruning</button>
+              <button type="button" data-act="5" aria-pressed="false">6 Takeaway</button>
+            </div>
+            <div class="story-timeline">
+              <label for="story-scrubber">Timeline</label>
+              <input type="range" id="story-scrubber" min="0" max="84" step="0.1" value="0">
+              <output id="story-time" for="story-scrubber">0:00 / 1:24</output>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <figure id="figure" class="figure" aria-labelledby="figure-title">
+        <div class="figure-heading">
+          <strong id="figure-title">One graph, two objectives</strong>
+          <span id="figure-source">Live Euclidean example</span>
+        </div>
+        <div class="lesson-toolbar" id="lesson-toolbar" hidden>
+          <div class="lesson-steps" role="group" aria-label="Compression phases">
+            <button type="button" data-phase="0">1 Embed</button>
+            <button type="button" data-phase="1">2 Build tree</button>
+            <button type="button" data-phase="2">3 Protect</button>
+            <button type="button" data-phase="3">4 Select</button>
+            <button type="button" data-phase="4">5 Count BPE</button>
+          </div>
+          <button class="utility lesson-play" id="lesson-play" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path id="lesson-play-icon" d="M8 5v14l11-7Z"/></svg><span>Play</span>
+          </button>
+        </div>
+        <div class="visual-area" id="visual-area">
+          <div id="scene" class="scene" aria-hidden="true"></div>
+          <div id="diagram" class="diagram" hidden></div>
+        </div>
+        <div id="metric-comparison" class="metric-comparison" aria-label="Direct and two-hop costs by distance rule" hidden></div>
+        <div id="decision-ruler" class="decision-ruler" hidden></div>
+        <div id="segment-detail" class="segment-detail selection-detail" aria-live="polite" hidden></div>
+        <div id="measurements" class="measurements" aria-live="polite"></div>
+        <figcaption>
+          <span id="legend" class="legend"></span>
+          <span id="caption"></span>
+        </figcaption>
+      </figure>
+    </main>
+
+    <footer class="transport">
+      <button id="previous" type="button" class="utility">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6-6 6 6 6M4 12h16"/></svg> Back
+      </button>
+      <div class="presenter-controls">
+        <span id="chapter-count" aria-live="polite">1 / 6</span>
+      </div>
+      <button id="next" type="button" class="primary">
+        <span id="next-label">Begin talk</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 6 6-6 6m6-6H4"/></svg>
+      </button>
+    </footer>
+  </div>
+
+  <dialog id="evidence-dialog" aria-labelledby="appendix-title">
+    <div class="dialog-header"><h2 id="appendix-title">Benchmark evidence</h2><form method="dialog"><button class="utility">Close</button></form></div>
+    <div class="evidence-nav" id="evidence-nav" role="group" aria-label="Benchmark data sources">
+      <button type="button" data-plot="classical">TSP scaling</button>
+      <button type="button" data-plot="alignment">Implementation checks</button>
+      <button type="button" data-plot="corpus">Corpus sweep</button>
+      <button type="button" data-plot="pruning">Candidate scoring</button>
+      <button type="button" data-plot="ordering">Ordering controls</button>
+      <button type="button" data-plot="graphs">Graph representations</button>
+      <button type="button" data-plot="metrics">Distance audit</button>
+    </div>
+    <div class="plot-source">
+      <a data-plot-source="classical" href="../results/benchmark_classical.json">benchmark_classical.json</a>
+      <a data-plot-source="alignment" href="../results/implementation_alignment.json" hidden>implementation_alignment.json</a>
+      <a data-plot-source="corpus" href="../results/benchmark_corpus_compression.json" hidden>benchmark_corpus_compression.json</a>
+      <a data-plot-source="pruning" href="../results/benchmark_token_pruning.json" hidden>benchmark_token_pruning.json</a>
+      <a data-plot-source="ordering" href="../results/corpus_ordering_controls.json" hidden>corpus_ordering_controls.json</a>
+      <a data-plot-source="graphs" href="../results/benchmark_graphs.json" hidden>benchmark_graphs.json</a>
+      <a data-plot-source="metrics" href="../results/benchmark_metrics.json" hidden>benchmark_metrics.json</a>
+    </div>
+    <div id="appendix"></div>
+    <div class="source-links">
+      <a href="../paper/course_report/AA_M1_SobhanBahrami.pdf">Course report</a>
+      <a href="../src/tsp_mst/classical.py">TSP / MST implementation</a>
+      <a href="../src/tsp_mst/metrics.py">Distance implementation</a>
+      <a href="../src/tsp_mst/corpus_compression.py">Compression implementation</a>
+      <a href="../src/tsp_mst/token_pruning.py">Pruning implementation</a>
+    </div>
+  </dialog>
+</body>
+</html>

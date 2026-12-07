@@ -1,0 +1,69 @@
+[project]
+name = "tsp-mst-llm"
+version = "0.1.0"
+description = "Metric Graph Optimization in Language Models: From Factorial TSP and Minimum Spanning Trees to Corpus Compression and Token Pruning (UFAR M1 Advanced Algorithms, Topic 9)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [
+    { name = "Sobhan Bahrami" },
+]
+dependencies = [
+    # Core numerical & graph computation
+    "numpy>=2.1.0,<3.0.0",
+    "scipy>=1.14.0,<2.0.0",
+    "scikit-learn>=1.5.0,<2.0.0",
+    "matplotlib>=3.9.0,<4.0.0",
+    # Deep learning & NLP / LLM inference
+    "torch>=2.6.0",
+    "transformers>=4.49.0,<5.0.0",
+    "accelerate>=1.3.0,<2.0.0",
+    "sentence-transformers>=3.4.0,<5.0.0",
+    "tiktoken>=0.8.0,<1.0.0",
+    "safetensors>=0.4.5",
+    # CLI & benchmark formatting
+    "rich>=13.9.0,<15.0.0",
+    "pytest>=9.2.0",
+    "huggingface-hub[hf-xet]>=0.36.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+]
+
+[project.scripts]
+verify-env = "scripts.verify_env:main"
+run-benchmarks = "scripts.run_benchmarks:main"
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tsp_mst", "scripts"]
+
+# PyTorch CUDA 12.6 on Windows/Linux (backward-compatible with CUDA 13.5 driver 621.40).
+# On macOS (darwin), uv resolves torch from PyPI automatically (CPU + Apple Silicon MPS).
+# To force CPU-only on Windows/Linux, swap "pytorch-cu126" -> "pytorch-cpu" below.
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu126", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

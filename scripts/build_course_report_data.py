@@ -1,0 +1,31 @@
+"""Generate course-report tables from the frozen reference JSON artifacts."""
+from pathlib import Path
+import json,hashlib
+ROOT=Path(__file__).resolve().parents[1]
+def load(n):return json.loads((ROOT/'results'/('benchmark_'+n+'.json')).read_text(encoding='utf8'))
+def table(caption,label,cols,head,rows):
+    return '\n'.join([r'\begin{table}[htbp]',r'\centering\begin{singlespace}\small',r'\caption{'+caption+'}'+r'\label{'+label+'}',r'\begin{tabularx}{\linewidth}{@{}'+cols+r'@{}}',r'\toprule',head+r' \\ \midrule',*[' & '.join(row)+r' \\' for row in rows],r'\bottomrule\end{tabularx}\end{singlespace}\end{table}'])
+def main():
+ c=load('classical');g=load('graphs');co=load('corpus_compression');p=load('token_pruning');m=load('metrics');s=load('summary');bs=load('bertscore')
+ out=ROOT/'paper/course_report';out.mkdir(parents=True,exist_ok=True)
+ parts=[]
+ b=c['bound_verification']
+ parts.append(r'\newcommand{\ClassicalTable}{'+table('Classical verification on 1,000 Euclidean graphs with ten vertices','tab:classical','Xr','Measure & Reference result',[["Ordered triples checked",f"{b['triangle_inequality_triples_checked']:,}"],["Triangle inequality violations",str(b['triangle_inequality_violations'])],["Prim--Kruskal disagreements",str(b['kruskal_prim_mismatches'])],["Approximation bound violations",str(b['bound_violations'])],["Approximation ratio mean",f"{b['ratio_mean']:.5f}"],["Standard deviation",f"{b['ratio_std']:.5f}"],["Minimum / median",f"{b['ratio_min']:.5f} / {b['ratio_median']:.5f}"],["95th percentile / maximum",f"{b['ratio_p95']:.5f} / {b['ratio_max']:.5f}"],["Mean MST / OPT",f"{b['mst_to_opt_mean']:.5f}"]])+'}')
+ parts.append(r'\newcommand{\GraphTable}{'+table('Representation measurements at 1,000 vertices; memory is in MiB','tab:graphs',r'r*{5}{>{\centering\arraybackslash}X}','Density & Matrix MiB & List MiB & List/Matrix & Matrix query ($\\mu$s) & List query ($\\mu$s)',[[f"{r['target_density']:.2f}",f"{r['matrix_bytes']/2**20:.2f}",f"{r['list_bytes']/2**20:.2f}",f"{r['list_to_matrix_mem_ratio']:.2f}",f"{r['matrix_lookup_ms']*1000/g['lookup_queries']:.3f}",f"{r['list_lookup_ms']*1000/g['lookup_queries']:.3f}"] for r in g['records'] if r['num_vertices']==1000])+'}')
+ parts.append(r'\newcommand{\CorpusTable}{'+table('Corpus sweep with a 25 percent anchor budget','tab:corpus',r'*{6}{>{\centering\arraybackslash}X}',r'$\varepsilon$ & Kept & BPE tokens & Saved (\%) & Centroid & Coverage',[[f"{r['epsilon']:.2f}",str(r['num_segments_kept']),str(r['compressed_tokens']),f"{100*r['token_compression_ratio']:.2f}",f"{r['semantic_cosine_fidelity']:.4f}",f"{r['segment_coverage_fidelity']:.4f}"] for r in co['sweep']])+'}')
+ parts.append(r'\newcommand{\BERTScoreSweepTable}{'+table('Independent \\texttt{bert-base-uncased} (layer 9) BERTScore and ROUGE-L across the corpus sweep','tab:bertscore-sweep',r'*{7}{>{\centering\arraybackslash}X}',r'$\varepsilon$ & Kept & BPE & Centroid & BERT-R & BERT-F1 & ROUGE-L',[[f"{r['epsilon']:.2f}",str(r['num_segments_kept']),str(r['compressed_tokens']),f"{r['centroid_cosine']:.4f}",f"{r['bertscore_recall']:.4f}",f"{r['bertscore_f1']:.4f}",f"{r['rouge_l_f1']:.4f}"] for r in bs['sweep']])+'}')
+ ctrl_order=[('mst_dfs','MST preorder'),('document_order','Document order'),('query_order','Query order'),('query_top_k_matched_segments','Query top-$k$')]
+ ctrl_by={r['method']:r for r in bs['ordering_controls']}
+ ctrl_rows=[[label,str(ctrl_by[k]['segments']),str(ctrl_by[k]['tokens']),f"{ctrl_by[k]['max_cover_radius']:.4f}",f"{ctrl_by[k]['fact_families_represented']}/12",f"{ctrl_by[k]['bertscore_recall']:.4f}",f"{ctrl_by[k]['bertscore_f1']:.4f}",f"{ctrl_by[k]['rouge_l_f1']:.4f}"] for k,label in ctrl_order]
+ parts.append(r'\newcommand{\BERTScoreControlTable}{'+table(r'Ordering controls at $\varepsilon=1.05$ with independent \texttt{bert-base-uncased} BERTScore and ROUGE-L','tab:bertscore-controls',r'l*{7}{>{\centering\arraybackslash}X}','Selection & Kept & Tok & Max $d$ & Topics & BERT-R & BERT-F1 & ROUGE-L',ctrl_rows)+'}')
+ for idx,(name,v) in enumerate(p['models'].items()):
+  short='GPT-2' if 'gpt2' in name else 'Qwen2.5-0.5B'
+  rows=[[f"{r['epsilon_prune']:.2f}",f"{100*r['mean_pruning_ratio']:.1f}",f"{100*r['mean_leaf_mass_retained']:.1f}",f"{r['mean_kept_verify_paths']:.2f}",f"{r['mean_verify_pruned_ms']:.2f}",f"{r['mean_mst_overhead_ms']:.3f}",f"{r['mean_net_verify_speedup']:.2f}"] for r in v['aggregate_by_epsilon']]
+  parts.append(r'\newcommand{\TokenTable'+('GPT' if idx==0 else 'Qwen')+'}{'+table(short+' candidate scoring, averaged across three prompts','tab:token'+str(idx),r'*{7}{>{\centering\arraybackslash}X}',r'$\varepsilon$ & Pruned (\%) & Mass (\%) & Paths & Score ms & Prune ms & Net $\times$',rows)+'}')
+ parts.append(r'\newcommand{\ScalingTable}{'+table('Measured median CPU runtimes in milliseconds; blank cells are not measured','tab:scaling',r'*{6}{>{\centering\arraybackslash}X}','Vertices & Brute force & Held--Karp & Prim dense & Kruskal & MST tour',[[str(n),*[(f"{next((r['median_ms'] for r in c['complexity_scaling']['records'] if r['n']==n and r['algorithm']==a),0):.4f}" if any(r['n']==n and r['algorithm']==a for r in c['complexity_scaling']['records']) else '--') for a in ['brute_force','held_karp','prim_dense','kruskal','mst_2approx']]] for n in [4,6,8,10,12,15,25,100,250,500]])+'}')
+ parts.append(r'\newcommand{\ExtrapTable}{'+table('Illustrative brute-force extrapolation from the measured ten-vertex run','tab:extrap',r'r >{\raggedleft\arraybackslash}X >{\raggedleft\arraybackslash}p{0.25\linewidth}','Vertices & Distinct symmetric tours & Estimated time',[[str(r['n']),f"{r['permutations']:,}",(f"{r['estimated_seconds']:.2f} s" if r['n']==12 else f"{r['estimated_seconds']/3600:.2f} h" if r['n']==15 else f"{r['estimated_years']:.3g} years")] for r in c['complexity_scaling']['brute_force_extrapolations']])+'}')
+ manifest={'reference_run':s['metadata'],'sources':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in (ROOT/'results').glob('benchmark_*.json')}}
+ (out/'generated_results.tex').write_text('\n\n'.join(parts)+'\n',encoding='utf8')
+ (out/'evidence_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf8')
+ print('Generated',out/'generated_results.tex')
+if __name__=='__main__': main()

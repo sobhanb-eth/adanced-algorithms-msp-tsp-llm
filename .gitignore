@@ -1,0 +1,74 @@
+# Python & uv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# HuggingFace / local caches
+.cache/
+*.pt
+*.bin
+
+# Generated figures & heavy artifacts
+results/*.png
+results/*.pdf
+viz/scene_data.json
+
+# LaTeX build outputs
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+
+# Course materials
+docs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Nested document build logs
+paper/**/*.log
+paper/**/*.blg
+
+# Local presentation builds, slides, and private defense notes
+presentation/
+scripts/build_presentation.mjs
+scripts/build_defense_pptx.py
+
+# Phase-2 IEEE scientific manuscript draft (kept local until post-course experiments)
+paper/AA_M1_SobhanBahrami.tex
+paper/spconf.sty
+paper/scientific/
+
+# Local AI tool artifacts & skill license notices
+.abacusai/
+.qwen/
+.licenses/
+
+# Redundant PNG figure copies (vector PDFs are used by LaTeX; make_figures.py regenerates both)
+paper/figures/*.png
+
+# Nested LaTeX build intermediates
+paper/**/*.aux
+paper/**/*.bbl
+paper/**/*.out
+paper/**/*.toc
+paper/**/*.fdb_latexmk
+paper/**/*.fls
+paper/**/*.synctex.gz
+
+# Local Manim + Remotion video rendering studio (final MP4 & poster live in viz/assets/)
+video_studio/
+
+# 9.52 MiB explainer MP4 hosted on Cloudflare R2 (kept locally for offline defense; viz/index.html falls back to R2 automatically)
+viz/assets/metric_graph_explainer.mp4

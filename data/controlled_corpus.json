@@ -1,0 +1,116 @@
+{
+  "name": "Controlled algorithm-and-inference corpus",
+  "revision": "2026-11-30-fact-audit",
+  "description": "Controlled corpus of source-checked statements in twelve topic families, with three statements per family. Family coverage counts topics represented by at least one retained statement.",
+  "query": "How can minimum spanning trees organize normalized embeddings to reduce redundant prompt segments and token candidates?",
+  "groups": [
+    {
+      "id": "tsp",
+      "source": "heldkarp1962",
+      "texts": [
+        "The Traveling Salesperson Problem seeks a minimum-cost closed route that visits every vertex exactly once.",
+        "A TSP solution is a Hamiltonian cycle with the smallest total edge cost.",
+        "Traveling salesperson optimization minimizes the length of a tour through all vertices and back to its starting point."
+      ]
+    },
+    {
+      "id": "heldkarp",
+      "source": "heldkarp1962",
+      "texts": [
+        "Held-Karp dynamic programming solves TSP in O(n^2 2^n) time by storing optimal paths over vertex subsets.",
+        "Subset dynamic programming gives an exact TSP algorithm with O(n^2 2^n) running time.",
+        "The Held-Karp recurrence reuses optimal partial tours indexed by a visited subset and a final vertex."
+      ]
+    },
+    {
+      "id": "mst",
+      "source": "kruskal1956",
+      "texts": [
+        "A minimum spanning tree connects every vertex without cycles and minimizes total edge weight.",
+        "An MST is a minimum-weight connected acyclic spanning subgraph.",
+        "For a connected graph with n vertices, a minimum spanning tree contains n minus one edges."
+      ]
+    },
+    {
+      "id": "prim",
+      "source": "prim1957",
+      "texts": [
+        "Dense Prim selects the cheapest vertex connection at each step and runs in O(n^2) time.",
+        "On an adjacency matrix, Prim constructs a minimum spanning tree using quadratic time.",
+        "Prim grows a spanning tree by repeatedly adding a minimum-weight edge across the visited-unvisited cut."
+      ]
+    },
+    {
+      "id": "kruskal",
+      "source": "kruskal1956",
+      "texts": [
+        "Kruskal sorts edges by weight and accepts an edge when its endpoints belong to different components.",
+        "Kruskal's minimum spanning tree algorithm uses a disjoint-set structure to reject edges that would create cycles.",
+        "Sorting m edges dominates Kruskal's O(m log m) running time."
+      ]
+    },
+    {
+      "id": "metric-tour",
+      "source": "derived-proof",
+      "texts": [
+        "For a complete nonnegative symmetric metric graph, the MST preorder tour costs at most twice the optimal TSP tour.",
+        "Doubling an MST gives a closed walk, and triangle inequality allows repeated vertices to be shortcut without increasing cost.",
+        "The metric TSP two-approximation follows from the inequalities MST weight at most OPT and preorder-tour cost at most twice MST weight."
+      ]
+    },
+    {
+      "id": "cosine",
+      "source": "derived-counterexample",
+      "texts": [
+        "Cosine dissimilarity between unit vectors is one minus their dot product and can violate triangle inequality.",
+        "At angles zero, forty-five and ninety degrees, cosine dissimilarity has a two-hop sum of about 0.586 and direct distance one.",
+        "Cosine dissimilarity equals half the squared Euclidean distance between normalized vectors, so it need not be a metric."
+      ]
+    },
+    {
+      "id": "chordal",
+      "source": "derived-identity",
+      "texts": [
+        "Chordal distance between normalized vectors equals their Euclidean distance and satisfies triangle inequality.",
+        "For unit vectors, chordal distance is the square root of twice cosine dissimilarity.",
+        "Taking the square root of twice cosine dissimilarity preserves neighbor ranking while yielding chordal metric geometry."
+      ]
+    },
+    {
+      "id": "compression",
+      "source": "llmlingua2",
+      "texts": [
+        "Extractive prompt compression retains selected portions of input text before a language model processes the prompt.",
+        "Removing repeated input passages can reduce the number of prompt tokens without changing the tokenizer vocabulary.",
+        "A segment-selection compressor changes the text supplied to a fixed tokenizer rather than retraining its vocabulary."
+      ]
+    },
+    {
+      "id": "speculation",
+      "source": "leviathan2023",
+      "texts": [
+        "Speculative decoding proposes candidate tokens and verifies them with a target language model.",
+        "Acceptance and correction are essential to preserving the target distribution in exact speculative sampling.",
+        "Draft-token verification can evaluate several candidate positions in parallel before committing accepted tokens."
+      ]
+    },
+    {
+      "id": "path-probability",
+      "source": "autoregressive-chain-rule",
+      "texts": [
+        "An autoregressive path probability is the product of conditional next-token probabilities along that path.",
+        "A candidate token has a probability conditioned on its preceding token history.",
+        "The same token can have different next-token probabilities after different prefixes."
+      ]
+    },
+    {
+      "id": "evaluation",
+      "source": "schmidt2024",
+      "texts": [
+        "Token count and downstream task performance are different evaluation quantities.",
+        "Reducing the number of input tokens alone does not establish that downstream answer quality is preserved.",
+        "A useful compression evaluation measures both the retained token budget and performance on the downstream task."
+      ]
+    }
+  ]
+}

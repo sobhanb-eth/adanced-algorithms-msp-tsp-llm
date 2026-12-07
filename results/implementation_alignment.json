@@ -1,0 +1,94 @@
+{
+  "seed": 42,
+  "classical": {
+    "num_graphs": 1000,
+    "n_vertices": 10,
+    "brute_force_hk_or_tour_failures": [],
+    "ratio_mean": 1.176824893613812,
+    "ratio_max": 1.505256204464748,
+    "elapsed_seconds": 59.81799869999668
+  },
+  "corpus": [
+    {
+      "epsilon": 0,
+      "anchors_retained": true,
+      "reference_kept_indices_match": true,
+      "token_count_match": true,
+      "max_distance_to_kept": 0.0,
+      "cover_bound_holds": true,
+      "cosine_threshold_equivalence": true
+    },
+    {
+      "epsilon": 0.55,
+      "anchors_retained": true,
+      "reference_kept_indices_match": true,
+      "token_count_match": true,
+      "max_distance_to_kept": 0.0,
+      "cover_bound_holds": true,
+      "cosine_threshold_equivalence": true
+    },
+    {
+      "epsilon": 0.7,
+      "anchors_retained": true,
+      "reference_kept_indices_match": true,
+      "token_count_match": true,
+      "max_distance_to_kept": 0.680549913236799,
+      "cover_bound_holds": true,
+      "cosine_threshold_equivalence": true
+    },
+    {
+      "epsilon": 0.85,
+      "anchors_retained": true,
+      "reference_kept_indices_match": true,
+      "token_count_match": true,
+      "max_distance_to_kept": 0.8405033188684736,
+      "cover_bound_holds": true,
+      "cosine_threshold_equivalence": true
+    },
+    {
+      "epsilon": 0.95,
+      "anchors_retained": true,
+      "reference_kept_indices_match": true,
+      "token_count_match": true,
+      "max_distance_to_kept": 0.9444913571412563,
+      "cover_bound_holds": true,
+      "cosine_threshold_equivalence": true
+    },
+    {
+      "epsilon": 1.05,
+      "anchors_retained": true,
+      "reference_kept_indices_match": true,
+      "token_count_match": true,
+      "max_distance_to_kept": 1.0252532974860562,
+      "cover_bound_holds": true,
+      "cosine_threshold_equivalence": true
+    },
+    {
+      "epsilon": 1.15,
+      "anchors_retained": true,
+      "reference_kept_indices_match": true,
+      "token_count_match": true,
+      "max_distance_to_kept": 1.109149047393745,
+      "cover_bound_holds": true,
+      "cosine_threshold_equivalence": true
+    }
+  ],
+  "reference_sha256": {
+    "results\\benchmark_classical.json": "ee58b2c0dd46409cfc1c226cdb17cae75ea9632628870c2040652141be991d6e",
+    "results\\benchmark_corpus_compression.json": "8110b9572067e22f166dcc5dfaa08a6ffe14a0d527ab66d34fb90aa2c42b0afc",
+    "results\\benchmark_graphs.json": "7f77b7f5803192096a8d23f4265d2605f8f515ae1bda74fd427ca52f6782a7e0",
+    "results\\benchmark_metrics.json": "c9feb555f1cf3cdb5eed3da28696d7be75a348eb5dd5194b8bd331c35da902f8",
+    "results\\benchmark_summary.json": "d5c3ba0b06305f08a3cb42d1aefa5fdedc7d1dd95369d8940b84d024e060b37b",
+    "results\\benchmark_token_pruning.json": "cdc35e1c943725a2f85aef2b76bad70afe15c0e3df18cb963f222a9eed6ca566"
+  },
+  "implementation_sha256": {
+    "src\\tsp_mst\\classical.py": "7822b31e3ae29b5052c9f70f751b9d8694ecef01621740a7f430b6672fe56b0b",
+    "src\\tsp_mst\\corpus_compression.py": "08a6a6f6a91cc0a877fdde4757b1ae7654dcbea93b9b606a641b53e38824702b",
+    "src\\tsp_mst\\graphs.py": "c0e927db7c2700c61da13d75a1fa35064f1360343ffa90309274e45c9450af9a",
+    "src\\tsp_mst\\metrics.py": "0f99819c86d2476cf6d68de25aa97176d37986e130f28e8489395c05ea040dcd",
+    "src\\tsp_mst\\scene_export.py": "81fc5e0d41831a846c7d6da61a8132df76e7568ddbb843de592c6bec974afe67",
+    "src\\tsp_mst\\token_pruning.py": "dfb433c305fea21fcc961ec4938a6b0edd9867251f8e378ad14c3ccb804ead3e",
+    "src\\tsp_mst\\__init__.py": "f7784f1d47d11abe29c20298adf382a216ea69a01fb08d97da1a1d25ddc9b477"
+  },
+  "passed": true
+}

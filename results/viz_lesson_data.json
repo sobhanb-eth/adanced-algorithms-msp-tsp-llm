@@ -1,0 +1,1134 @@
+{
+  "example": {
+    "segment": 2,
+    "text": "Traveling salesperson optimization",
+    "tokens": [
+      {
+        "id": 41348,
+        "text": "Travel"
+      },
+      {
+        "id": 287,
+        "text": "ing"
+      },
+      {
+        "id": 6763,
+        "text": " sales"
+      },
+      {
+        "id": 9164,
+        "text": "person"
+      },
+      {
+        "id": 26329,
+        "text": " optimization"
+      }
+    ],
+    "merge_word": "Traveling",
+    "merge_steps": [
+      [
+        "T",
+        "r",
+        "a",
+        "v",
+        "e",
+        "l",
+        "i",
+        "n",
+        "g"
+      ],
+      [
+        "T",
+        "r",
+        "a",
+        "v",
+        "e",
+        "l",
+        "in",
+        "g"
+      ],
+      [
+        "T",
+        "r",
+        "a",
+        "v",
+        "e",
+        "l",
+        "ing"
+      ],
+      [
+        "T",
+        "r",
+        "a",
+        "v",
+        "el",
+        "ing"
+      ],
+      [
+        "T",
+        "r",
+        "av",
+        "el",
+        "ing"
+      ],
+      [
+        "Tr",
+        "av",
+        "el",
+        "ing"
+      ],
+      [
+        "Tr",
+        "avel",
+        "ing"
+      ],
+      [
+        "Travel",
+        "ing"
+      ]
+    ]
+  },
+  "embedding_dimension": 384,
+  "representative_distances": {
+    "0.00": {},
+    "0.55": {},
+    "0.70": {
+      "2": 0.616381,
+      "4": 0.68055,
+      "17": 0.631936
+    },
+    "0.85": {
+      "2": 0.616381,
+      "4": 0.68055,
+      "17": 0.631936,
+      "14": 0.806562,
+      "22": 0.776468,
+      "18": 0.745611,
+      "32": 0.840503
+    },
+    "0.95": {
+      "2": 0.616381,
+      "3": 0.88339,
+      "15": 0.948835,
+      "16": 0.944491,
+      "12": 0.909811,
+      "9": 0.942728,
+      "22": 0.776468,
+      "21": 0.920412,
+      "20": 0.904654,
+      "19": 0.941842,
+      "31": 0.911798,
+      "33": 0.903576,
+      "24": 0.869669
+    },
+    "1.05": {
+      "2": 0.616381,
+      "5": 0.954458,
+      "4": 0.68055,
+      "1": 0.96135,
+      "15": 0.99373,
+      "17": 1.008355,
+      "16": 0.944491,
+      "12": 0.909811,
+      "14": 1.012943,
+      "9": 0.942728,
+      "22": 0.776468,
+      "21": 0.920412,
+      "20": 0.904654,
+      "18": 1.017121,
+      "19": 0.973895,
+      "31": 0.911798,
+      "32": 1.002617,
+      "33": 0.903576,
+      "34": 0.96852,
+      "24": 0.869669,
+      "26": 1.025253
+    },
+    "1.15": {
+      "2": 0.616381,
+      "5": 0.954458,
+      "3": 1.066953,
+      "1": 0.954702,
+      "15": 0.99373,
+      "17": 1.00548,
+      "16": 0.944491,
+      "12": 0.909811,
+      "14": 1.012943,
+      "9": 0.942728,
+      "22": 0.776468,
+      "21": 0.920412,
+      "20": 0.904654,
+      "18": 1.017121,
+      "19": 0.973895,
+      "31": 0.911798,
+      "32": 1.002617,
+      "33": 0.903576,
+      "34": 0.96852,
+      "24": 0.869669,
+      "26": 1.025253,
+      "27": 1.088081,
+      "29": 1.109149
+    }
+  },
+  "selection_trace": {
+    "0.00": {
+      "2": {
+        "nearest": 0,
+        "distance": 0.6163805013796353,
+        "omitted": false
+      },
+      "5": {
+        "nearest": 2,
+        "distance": 0.9396385262808099,
+        "omitted": false
+      },
+      "3": {
+        "nearest": 5,
+        "distance": 0.8833902316728561,
+        "omitted": false
+      },
+      "4": {
+        "nearest": 3,
+        "distance": 0.68054998953883,
+        "omitted": false
+      },
+      "1": {
+        "nearest": 4,
+        "distance": 0.9547023665701102,
+        "omitted": false
+      },
+      "15": {
+        "nearest": 5,
+        "distance": 0.9488347310434904,
+        "omitted": false
+      },
+      "17": {
+        "nearest": 15,
+        "distance": 0.6319355237843433,
+        "omitted": false
+      },
+      "16": {
+        "nearest": 15,
+        "distance": 0.9121830380638406,
+        "omitted": false
+      },
+      "12": {
+        "nearest": 13,
+        "distance": 0.9098114838474753,
+        "omitted": false
+      },
+      "14": {
+        "nearest": 12,
+        "distance": 0.8065624614123014,
+        "omitted": false
+      },
+      "9": {
+        "nearest": 10,
+        "distance": 0.9427284038130758,
+        "omitted": false
+      },
+      "23": {
+        "nearest": 16,
+        "distance": 1.1329944178062716,
+        "omitted": false
+      },
+      "22": {
+        "nearest": 23,
+        "distance": 0.7764682302862455,
+        "omitted": false
+      },
+      "21": {
+        "nearest": 22,
+        "distance": 0.7853169397128935,
+        "omitted": false
+      },
+      "20": {
+        "nearest": 22,
+        "distance": 0.8360869233665219,
+        "omitted": false
+      },
+      "18": {
+        "nearest": 20,
+        "distance": 0.7456112431439826,
+        "omitted": false
+      },
+      "19": {
+        "nearest": 18,
+        "distance": 0.9418419415743239,
+        "omitted": false
+      },
+      "30": {
+        "nearest": 5,
+        "distance": 1.1904521717497525,
+        "omitted": false
+      },
+      "31": {
+        "nearest": 30,
+        "distance": 0.9117979272419275,
+        "omitted": false
+      },
+      "32": {
+        "nearest": 31,
+        "distance": 0.8405030952135852,
+        "omitted": false
+      },
+      "33": {
+        "nearest": 35,
+        "distance": 0.9035764974903813,
+        "omitted": false
+      },
+      "34": {
+        "nearest": 25,
+        "distance": 0.9685196800571584,
+        "omitted": false
+      },
+      "24": {
+        "nearest": 25,
+        "distance": 0.8696689848979919,
+        "omitted": false
+      },
+      "26": {
+        "nearest": 24,
+        "distance": 0.9990548901560515,
+        "omitted": false
+      },
+      "27": {
+        "nearest": 31,
+        "distance": 0.9832491036973144,
+        "omitted": false
+      },
+      "28": {
+        "nearest": 27,
+        "distance": 1.1632359904013987,
+        "omitted": false
+      },
+      "29": {
+        "nearest": 31,
+        "distance": 1.0304096385197785,
+        "omitted": false
+      }
+    },
+    "0.55": {
+      "2": {
+        "nearest": 0,
+        "distance": 0.6163805013796353,
+        "omitted": false
+      },
+      "5": {
+        "nearest": 2,
+        "distance": 0.9396385262808099,
+        "omitted": false
+      },
+      "3": {
+        "nearest": 5,
+        "distance": 0.8833902316728561,
+        "omitted": false
+      },
+      "4": {
+        "nearest": 3,
+        "distance": 0.68054998953883,
+        "omitted": false
+      },
+      "1": {
+        "nearest": 4,
+        "distance": 0.9547023665701102,
+        "omitted": false
+      },
+      "15": {
+        "nearest": 5,
+        "distance": 0.9488347310434904,
+        "omitted": false
+      },
+      "17": {
+        "nearest": 15,
+        "distance": 0.6319355237843433,
+        "omitted": false
+      },
+      "16": {
+        "nearest": 15,
+        "distance": 0.9121830380638406,
+        "omitted": false
+      },
+      "12": {
+        "nearest": 13,
+        "distance": 0.9098114838474753,
+        "omitted": false
+      },
+      "14": {
+        "nearest": 12,
+        "distance": 0.8065624614123014,
+        "omitted": false
+      },
+      "9": {
+        "nearest": 10,
+        "distance": 0.9427284038130758,
+        "omitted": false
+      },
+      "23": {
+        "nearest": 16,
+        "distance": 1.1329944178062716,
+        "omitted": false
+      },
+      "22": {
+        "nearest": 23,
+        "distance": 0.7764682302862455,
+        "omitted": false
+      },
+      "21": {
+        "nearest": 22,
+        "distance": 0.7853169397128935,
+        "omitted": false
+      },
+      "20": {
+        "nearest": 22,
+        "distance": 0.8360869233665219,
+        "omitted": false
+      },
+      "18": {
+        "nearest": 20,
+        "distance": 0.7456112431439826,
+        "omitted": false
+      },
+      "19": {
+        "nearest": 18,
+        "distance": 0.9418419415743239,
+        "omitted": false
+      },
+      "30": {
+        "nearest": 5,
+        "distance": 1.1904521717497525,
+        "omitted": false
+      },
+      "31": {
+        "nearest": 30,
+        "distance": 0.9117979272419275,
+        "omitted": false
+      },
+      "32": {
+        "nearest": 31,
+        "distance": 0.8405030952135852,
+        "omitted": false
+      },
+      "33": {
+        "nearest": 35,
+        "distance": 0.9035764974903813,
+        "omitted": false
+      },
+      "34": {
+        "nearest": 25,
+        "distance": 0.9685196800571584,
+        "omitted": false
+      },
+      "24": {
+        "nearest": 25,
+        "distance": 0.8696689848979919,
+        "omitted": false
+      },
+      "26": {
+        "nearest": 24,
+        "distance": 0.9990548901560515,
+        "omitted": false
+      },
+      "27": {
+        "nearest": 31,
+        "distance": 0.9832491036973144,
+        "omitted": false
+      },
+      "28": {
+        "nearest": 27,
+        "distance": 1.1632359904013987,
+        "omitted": false
+      },
+      "29": {
+        "nearest": 31,
+        "distance": 1.0304096385197785,
+        "omitted": false
+      }
+    },
+    "0.70": {
+      "2": {
+        "nearest": 0,
+        "distance": 0.6163805013796353,
+        "omitted": true
+      },
+      "5": {
+        "nearest": 0,
+        "distance": 0.9544580933766871,
+        "omitted": false
+      },
+      "3": {
+        "nearest": 5,
+        "distance": 0.8833902316728561,
+        "omitted": false
+      },
+      "4": {
+        "nearest": 3,
+        "distance": 0.68054998953883,
+        "omitted": true
+      },
+      "1": {
+        "nearest": 3,
+        "distance": 0.9613498036553993,
+        "omitted": false
+      },
+      "15": {
+        "nearest": 5,
+        "distance": 0.9488347310434904,
+        "omitted": false
+      },
+      "17": {
+        "nearest": 15,
+        "distance": 0.6319355237843433,
+        "omitted": true
+      },
+      "16": {
+        "nearest": 15,
+        "distance": 0.9121830380638406,
+        "omitted": false
+      },
+      "12": {
+        "nearest": 13,
+        "distance": 0.9098114838474753,
+        "omitted": false
+      },
+      "14": {
+        "nearest": 12,
+        "distance": 0.8065624614123014,
+        "omitted": false
+      },
+      "9": {
+        "nearest": 10,
+        "distance": 0.9427284038130758,
+        "omitted": false
+      },
+      "23": {
+        "nearest": 16,
+        "distance": 1.1329944178062716,
+        "omitted": false
+      },
+      "22": {
+        "nearest": 23,
+        "distance": 0.7764682302862455,
+        "omitted": false
+      },
+      "21": {
+        "nearest": 22,
+        "distance": 0.7853169397128935,
+        "omitted": false
+      },
+      "20": {
+        "nearest": 22,
+        "distance": 0.8360869233665219,
+        "omitted": false
+      },
+      "18": {
+        "nearest": 20,
+        "distance": 0.7456112431439826,
+        "omitted": false
+      },
+      "19": {
+        "nearest": 18,
+        "distance": 0.9418419415743239,
+        "omitted": false
+      },
+      "30": {
+        "nearest": 5,
+        "distance": 1.1904521717497525,
+        "omitted": false
+      },
+      "31": {
+        "nearest": 30,
+        "distance": 0.9117979272419275,
+        "omitted": false
+      },
+      "32": {
+        "nearest": 31,
+        "distance": 0.8405030952135852,
+        "omitted": false
+      },
+      "33": {
+        "nearest": 35,
+        "distance": 0.9035764974903813,
+        "omitted": false
+      },
+      "34": {
+        "nearest": 25,
+        "distance": 0.9685196800571584,
+        "omitted": false
+      },
+      "24": {
+        "nearest": 25,
+        "distance": 0.8696689848979919,
+        "omitted": false
+      },
+      "26": {
+        "nearest": 24,
+        "distance": 0.9990548901560515,
+        "omitted": false
+      },
+      "27": {
+        "nearest": 31,
+        "distance": 0.9832491036973144,
+        "omitted": false
+      },
+      "28": {
+        "nearest": 27,
+        "distance": 1.1632359904013987,
+        "omitted": false
+      },
+      "29": {
+        "nearest": 31,
+        "distance": 1.0304096385197785,
+        "omitted": false
+      }
+    },
+    "0.85": {
+      "2": {
+        "nearest": 0,
+        "distance": 0.6163805013796353,
+        "omitted": true
+      },
+      "5": {
+        "nearest": 0,
+        "distance": 0.9544580933766871,
+        "omitted": false
+      },
+      "3": {
+        "nearest": 5,
+        "distance": 0.8833902316728561,
+        "omitted": false
+      },
+      "4": {
+        "nearest": 3,
+        "distance": 0.68054998953883,
+        "omitted": true
+      },
+      "1": {
+        "nearest": 3,
+        "distance": 0.9613498036553993,
+        "omitted": false
+      },
+      "15": {
+        "nearest": 5,
+        "distance": 0.9488347310434904,
+        "omitted": false
+      },
+      "17": {
+        "nearest": 15,
+        "distance": 0.6319355237843433,
+        "omitted": true
+      },
+      "16": {
+        "nearest": 15,
+        "distance": 0.9121830380638406,
+        "omitted": false
+      },
+      "12": {
+        "nearest": 13,
+        "distance": 0.9098114838474753,
+        "omitted": false
+      },
+      "14": {
+        "nearest": 12,
+        "distance": 0.8065624614123014,
+        "omitted": true
+      },
+      "9": {
+        "nearest": 10,
+        "distance": 0.9427284038130758,
+        "omitted": false
+      },
+      "23": {
+        "nearest": 16,
+        "distance": 1.1329944178062716,
+        "omitted": false
+      },
+      "22": {
+        "nearest": 23,
+        "distance": 0.7764682302862455,
+        "omitted": true
+      },
+      "21": {
+        "nearest": 23,
+        "distance": 0.9204115777176771,
+        "omitted": false
+      },
+      "20": {
+        "nearest": 23,
+        "distance": 0.9046535342369504,
+        "omitted": false
+      },
+      "18": {
+        "nearest": 20,
+        "distance": 0.7456112431439826,
+        "omitted": true
+      },
+      "19": {
+        "nearest": 20,
+        "distance": 0.9446769685161045,
+        "omitted": false
+      },
+      "30": {
+        "nearest": 5,
+        "distance": 1.1904521717497525,
+        "omitted": false
+      },
+      "31": {
+        "nearest": 30,
+        "distance": 0.9117979272419275,
+        "omitted": false
+      },
+      "32": {
+        "nearest": 31,
+        "distance": 0.8405030952135852,
+        "omitted": true
+      },
+      "33": {
+        "nearest": 35,
+        "distance": 0.9035764974903813,
+        "omitted": false
+      },
+      "34": {
+        "nearest": 25,
+        "distance": 0.9685196800571584,
+        "omitted": false
+      },
+      "24": {
+        "nearest": 25,
+        "distance": 0.8696689848979919,
+        "omitted": false
+      },
+      "26": {
+        "nearest": 24,
+        "distance": 0.9990548901560515,
+        "omitted": false
+      },
+      "27": {
+        "nearest": 31,
+        "distance": 0.9832491036973144,
+        "omitted": false
+      },
+      "28": {
+        "nearest": 27,
+        "distance": 1.1632359904013987,
+        "omitted": false
+      },
+      "29": {
+        "nearest": 31,
+        "distance": 1.0304096385197785,
+        "omitted": false
+      }
+    },
+    "0.95": {
+      "2": {
+        "nearest": 0,
+        "distance": 0.6163805013796353,
+        "omitted": true
+      },
+      "5": {
+        "nearest": 0,
+        "distance": 0.9544580933766871,
+        "omitted": false
+      },
+      "3": {
+        "nearest": 5,
+        "distance": 0.8833902316728561,
+        "omitted": true
+      },
+      "4": {
+        "nearest": 5,
+        "distance": 1.0930261676120197,
+        "omitted": false
+      },
+      "1": {
+        "nearest": 4,
+        "distance": 0.9547023665701102,
+        "omitted": false
+      },
+      "15": {
+        "nearest": 5,
+        "distance": 0.9488347310434904,
+        "omitted": true
+      },
+      "17": {
+        "nearest": 4,
+        "distance": 1.0054798942396377,
+        "omitted": false
+      },
+      "16": {
+        "nearest": 7,
+        "distance": 0.9444913558263272,
+        "omitted": true
+      },
+      "12": {
+        "nearest": 13,
+        "distance": 0.9098114838474753,
+        "omitted": true
+      },
+      "14": {
+        "nearest": 13,
+        "distance": 1.012943144124689,
+        "omitted": false
+      },
+      "9": {
+        "nearest": 10,
+        "distance": 0.9427284038130758,
+        "omitted": true
+      },
+      "23": {
+        "nearest": 14,
+        "distance": 1.2225741456984174,
+        "omitted": false
+      },
+      "22": {
+        "nearest": 23,
+        "distance": 0.7764682302862455,
+        "omitted": true
+      },
+      "21": {
+        "nearest": 23,
+        "distance": 0.9204115777176771,
+        "omitted": true
+      },
+      "20": {
+        "nearest": 23,
+        "distance": 0.9046535342369504,
+        "omitted": true
+      },
+      "18": {
+        "nearest": 23,
+        "distance": 1.017121076244883,
+        "omitted": false
+      },
+      "19": {
+        "nearest": 18,
+        "distance": 0.9418419415743239,
+        "omitted": true
+      },
+      "30": {
+        "nearest": 5,
+        "distance": 1.1904521717497525,
+        "omitted": false
+      },
+      "31": {
+        "nearest": 30,
+        "distance": 0.9117979272419275,
+        "omitted": true
+      },
+      "32": {
+        "nearest": 30,
+        "distance": 1.0026167547143419,
+        "omitted": false
+      },
+      "33": {
+        "nearest": 35,
+        "distance": 0.9035764974903813,
+        "omitted": true
+      },
+      "34": {
+        "nearest": 25,
+        "distance": 0.9685196800571584,
+        "omitted": false
+      },
+      "24": {
+        "nearest": 25,
+        "distance": 0.8696689848979919,
+        "omitted": true
+      },
+      "26": {
+        "nearest": 35,
+        "distance": 1.025253295329555,
+        "omitted": false
+      },
+      "27": {
+        "nearest": 26,
+        "distance": 1.0410125985908156,
+        "omitted": false
+      },
+      "28": {
+        "nearest": 27,
+        "distance": 1.1632359904013987,
+        "omitted": false
+      },
+      "29": {
+        "nearest": 25,
+        "distance": 1.1091490316513282,
+        "omitted": false
+      }
+    },
+    "1.05": {
+      "2": {
+        "nearest": 0,
+        "distance": 0.6163805013796353,
+        "omitted": true
+      },
+      "5": {
+        "nearest": 0,
+        "distance": 0.9544580933766871,
+        "omitted": true
+      },
+      "3": {
+        "nearest": 0,
+        "distance": 1.0669534383556565,
+        "omitted": false
+      },
+      "4": {
+        "nearest": 3,
+        "distance": 0.68054998953883,
+        "omitted": true
+      },
+      "1": {
+        "nearest": 3,
+        "distance": 0.9613498036553993,
+        "omitted": true
+      },
+      "15": {
+        "nearest": 0,
+        "distance": 0.9937297325361927,
+        "omitted": true
+      },
+      "17": {
+        "nearest": 3,
+        "distance": 1.0083548092440433,
+        "omitted": true
+      },
+      "16": {
+        "nearest": 7,
+        "distance": 0.9444913558263272,
+        "omitted": true
+      },
+      "12": {
+        "nearest": 13,
+        "distance": 0.9098114838474753,
+        "omitted": true
+      },
+      "14": {
+        "nearest": 13,
+        "distance": 1.012943144124689,
+        "omitted": true
+      },
+      "9": {
+        "nearest": 10,
+        "distance": 0.9427284038130758,
+        "omitted": true
+      },
+      "23": {
+        "nearest": 7,
+        "distance": 1.2258086173349114,
+        "omitted": false
+      },
+      "22": {
+        "nearest": 23,
+        "distance": 0.7764682302862455,
+        "omitted": true
+      },
+      "21": {
+        "nearest": 23,
+        "distance": 0.9204115777176771,
+        "omitted": true
+      },
+      "20": {
+        "nearest": 23,
+        "distance": 0.9046535342369504,
+        "omitted": true
+      },
+      "18": {
+        "nearest": 23,
+        "distance": 1.017121076244883,
+        "omitted": true
+      },
+      "19": {
+        "nearest": 23,
+        "distance": 0.9738948678403977,
+        "omitted": true
+      },
+      "30": {
+        "nearest": 3,
+        "distance": 1.229938939342312,
+        "omitted": false
+      },
+      "31": {
+        "nearest": 30,
+        "distance": 0.9117979272419275,
+        "omitted": true
+      },
+      "32": {
+        "nearest": 30,
+        "distance": 1.0026167547143419,
+        "omitted": true
+      },
+      "33": {
+        "nearest": 35,
+        "distance": 0.9035764974903813,
+        "omitted": true
+      },
+      "34": {
+        "nearest": 25,
+        "distance": 0.9685196800571584,
+        "omitted": true
+      },
+      "24": {
+        "nearest": 25,
+        "distance": 0.8696689848979919,
+        "omitted": true
+      },
+      "26": {
+        "nearest": 35,
+        "distance": 1.025253295329555,
+        "omitted": true
+      },
+      "27": {
+        "nearest": 25,
+        "distance": 1.088080855863344,
+        "omitted": false
+      },
+      "28": {
+        "nearest": 27,
+        "distance": 1.1632359904013987,
+        "omitted": false
+      },
+      "29": {
+        "nearest": 25,
+        "distance": 1.1091490316513282,
+        "omitted": false
+      }
+    },
+    "1.15": {
+      "2": {
+        "nearest": 0,
+        "distance": 0.6163805013796353,
+        "omitted": true
+      },
+      "5": {
+        "nearest": 0,
+        "distance": 0.9544580933766871,
+        "omitted": true
+      },
+      "3": {
+        "nearest": 0,
+        "distance": 1.0669534383556565,
+        "omitted": true
+      },
+      "4": {
+        "nearest": 0,
+        "distance": 1.1752480545765276,
+        "omitted": false
+      },
+      "1": {
+        "nearest": 4,
+        "distance": 0.9547023665701102,
+        "omitted": true
+      },
+      "15": {
+        "nearest": 0,
+        "distance": 0.9937297325361927,
+        "omitted": true
+      },
+      "17": {
+        "nearest": 4,
+        "distance": 1.0054798942396377,
+        "omitted": true
+      },
+      "16": {
+        "nearest": 7,
+        "distance": 0.9444913558263272,
+        "omitted": true
+      },
+      "12": {
+        "nearest": 13,
+        "distance": 0.9098114838474753,
+        "omitted": true
+      },
+      "14": {
+        "nearest": 13,
+        "distance": 1.012943144124689,
+        "omitted": true
+      },
+      "9": {
+        "nearest": 10,
+        "distance": 0.9427284038130758,
+        "omitted": true
+      },
+      "23": {
+        "nearest": 7,
+        "distance": 1.2258086173349114,
+        "omitted": false
+      },
+      "22": {
+        "nearest": 23,
+        "distance": 0.7764682302862455,
+        "omitted": true
+      },
+      "21": {
+        "nearest": 23,
+        "distance": 0.9204115777176771,
+        "omitted": true
+      },
+      "20": {
+        "nearest": 23,
+        "distance": 0.9046535342369504,
+        "omitted": true
+      },
+      "18": {
+        "nearest": 23,
+        "distance": 1.017121076244883,
+        "omitted": true
+      },
+      "19": {
+        "nearest": 23,
+        "distance": 0.9738948678403977,
+        "omitted": true
+      },
+      "30": {
+        "nearest": 0,
+        "distance": 1.2363817724073323,
+        "omitted": false
+      },
+      "31": {
+        "nearest": 30,
+        "distance": 0.9117979272419275,
+        "omitted": true
+      },
+      "32": {
+        "nearest": 30,
+        "distance": 1.0026167547143419,
+        "omitted": true
+      },
+      "33": {
+        "nearest": 35,
+        "distance": 0.9035764974903813,
+        "omitted": true
+      },
+      "34": {
+        "nearest": 25,
+        "distance": 0.9685196800571584,
+        "omitted": true
+      },
+      "24": {
+        "nearest": 25,
+        "distance": 0.8696689848979919,
+        "omitted": true
+      },
+      "26": {
+        "nearest": 35,
+        "distance": 1.025253295329555,
+        "omitted": true
+      },
+      "27": {
+        "nearest": 25,
+        "distance": 1.088080855863344,
+        "omitted": true
+      },
+      "28": {
+        "nearest": 35,
+        "distance": 1.2454862723686937,
+        "omitted": false
+      },
+      "29": {
+        "nearest": 25,
+        "distance": 1.1091490316513282,
+        "omitted": true
+      }
+    }
+  }
+}

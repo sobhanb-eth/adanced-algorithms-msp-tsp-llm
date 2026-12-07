@@ -1,0 +1,514 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage[left=3cm,right=2.5cm,top=2.5cm,bottom=2.5cm,headheight=15pt]{geometry}
+\usepackage{setspace,amsmath,amssymb,amsthm,graphicx,booktabs,tabularx,array,longtable}
+\usepackage{algorithm,algpseudocode,enumitem,titlesec,fancyhdr,placeins,needspace,hyperref}
+\hypersetup{hidelinks,pdftitle={Metric Graph Optimization in Language Models Course Report},pdfauthor={Sobhan Bahrami}}
+\onehalfspacing
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\setlist{itemsep=2pt,topsep=5pt}
+\titleformat{\section}[block]{\normalfont\fontsize{18}{22}\bfseries\centering}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{0pt}{18pt}
+\titleformat{\subsection}{\normalfont\fontsize{16}{20}\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\fontsize{14}{18}\bfseries}{\thesubsubsection}{1em}{}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Advanced Algorithms}\fancyhead[R]{\small Sobhan Bahrami}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\reportfigure}[3]{\begin{figure}[htbp]\centering\includegraphics[width=#1\linewidth]{../figures/#2}\caption{#3}\end{figure}}
+\input{generated_results.tex}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\begin{minipage}{0.86\textwidth}
+\begin{minipage}[c][1.7cm][c]{0.40\linewidth}
+\raggedright\includegraphics[width=3.0cm,trim=18bp 12bp 13bp 17bp,clip]{assets/UFAR_Logo.png}
+\end{minipage}\hfill
+\begin{minipage}[c][1.7cm][c]{0.44\linewidth}
+\raggedleft\includegraphics[width=4.5cm,trim=67bp 46bp 63bp 57bp,clip]{assets/Universite_de_Toulouse.png}
+\end{minipage}\par
+\vspace{0.85cm}
+\centering
+{\large French University in Armenia\par}
+{\large Université de Toulouse\par}
+{\normalsize Faculty of Informatics and Applied Mathematics\par}
+\vspace{1.35cm}
+{\LARGE\bfseries Metric Graph Optimization\\in Language Models\par}
+\vspace{0.65cm}
+{\large MST-guided corpus compression\\and token-candidate pruning\par}
+\vspace{0.9cm}
+{\large Course Report\par}
+{\normalsize Master's Degree in Artificial Intelligence\par}
+\vspace{1.05cm}
+\raggedright
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{0.55cm}}>{\raggedright\arraybackslash}X@{}}
+\textbf{Author} & Sobhan Bahrami\\[5pt]
+\textbf{Course} & Advanced Algorithms, M1\\[5pt]
+\textbf{Topic} & Topic 9: TSP (Factorial Complexity) and MST\\[5pt]
+\textbf{Professor} & M. Mirzoyan\\[5pt]
+\textbf{Repository} & \href{https://github.com/sobhanb-eth/adanced-algorithms-msp-tsp-llm}{\texttt{\footnotesize github.com/sobhanb-eth/adanced-algorithms-msp-tsp-llm}}
+\end{tabularx}
+\end{minipage}
+\vfill
+{\normalsize Yerevan, 7 December 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\section*{Abstract}\addcontentsline{toc}{section}{Abstract}
+Redundant input passages and branching token proposals increase the work required for language-model inference. This study investigates minimum spanning trees (MSTs) as a common geometric structure for reducing these two forms of redundancy. The classical foundation comprises exact Traveling Salesperson Problem (TSP) solvers, Prim and Kruskal MST algorithms, and the metric TSP two-approximation. Chordal distance on normalized embeddings supplies the triangle inequality required for metric reasoning while preserving cosine neighbor rankings.
+
+We develop two selection procedures. The corpus compressor traverses a chordal MST and constructs a representative set subject to protected anchors and an explicit covering radius. The token-candidate pruner removes MST edges longer than the radius at each decoding depth to form connected components, then prunes candidates in probability order inside each component. We prove the corpus covering property and show that this component-wise pruning returns the exact same set as direct all-pairs radius pruning under consistent ordering.
+
+On 1,000 Euclidean graphs, the implemented TSP approximation has mean ratio 1.17682 and maximum 1.50526. In a controlled 36-segment corpus, the compressor reduces 673 Byte-Pair Encoding (BPE) tokens to 265 at radius 1.05, with centroid cosine 0.92666. An independent \code{bert-base-uncased} evaluation confirms BERTScore F1 of 0.9043 (Recall 0.8253, ROUGE-L 0.5758), outperforming a query top-$k$ baseline keeping the same 15 segments (0.8731 F1, 0.7748 Recall) by $+3.12$ F1 and $+5.05$ Recall points. Ordering controls expose the interaction between token budget, geometric cover, and topic representation. Real GPT-2 and Qwen2.5-0.5B candidate-scoring experiments record peak net scoring speedups of $3.19\times$ and $2.66\times$, respectively. These results verify the metric guarantees in code, measure the practical trade-off between compute savings and retained information, and identify the end-to-end acceptance and accuracy measurements needed for full decoding integration.
+\clearpage\tableofcontents
+\clearpage\pagenumbering{arabic}
+
+\section{Problem Description and Context}
+\subsection{The classical optimization problem}
+Given a complete undirected weighted graph $G=(V,E)$ with $n$ vertices, TSP asks for a minimum-cost cycle that visits each vertex exactly once and returns to its start. If $\pi$ is a permutation of the vertices, its closed-tour cost is
+\begin{equation}
+\cost(\pi)=\sum_{i=1}^{n-1}d(\pi_i,\pi_{i+1})+d(\pi_n,\pi_1).
+\end{equation}
+Equivalently, symmetric TSP admits the canonical Dantzig--Fulkerson--Johnson (DFJ) mixed-integer linear program (MILP)~\cite{dantzig1954} with binary edge indicators $x_e\in\{0,1\}$ for $e\in E$:
+\begin{equation}
+\begin{aligned}
+\min_{x\in\{0,1\}^{|E|}} \quad & \sum_{e\in E} w_e x_e \\
+\text{subject to} \quad & \sum_{e\in\delta(v)} x_e = 2 && (\forall v\in V), \\
+& \sum_{e\in E(S)} x_e \leq |S|-1 && (\forall S\subsetneq V,\; 2\leq|S|\leq n-1),
+\end{aligned}
+\end{equation}
+where $\delta(v)$ denotes the edges incident to $v$ and $E(S)$ denotes the edges with both endpoints inside $S$. The degree constraints force every vertex to lie on a union of disjoint cycles, while the $2^n-2$ subtour-elimination inequalities enforce a single connected Hamiltonian tour. The exponential constraint family explains why exact integer formulations do not scale directly without iterative cutting-plane separation, motivating polynomial MST-based two-approximation.
+
+The decision version is NP-complete, and the optimization problem is NP-hard. This does not mean that every instance requires exhaustive search. It means that no polynomial-time exact algorithm is known for all instances. Dynamic programming, branch-and-bound, and specialized solvers can outperform naive enumeration while retaining exactness.
+
+For a symmetric graph, fixing the first vertex removes rotational duplicates; identifying a tour with its reverse removes another factor of two. There are $(n-1)!/2$ distinct tours for $n\geq3$. These reductions improve practical feasibility but do not change factorial asymptotic growth. The implementation uses both symmetries and stops accumulating a candidate's cost when its partial nonnegative sum is already no better than the best tour found so far.
+
+An MST solves a different problem: connect every vertex using $n-1$ edges of minimum total weight, with no cycles. An MST is not a TSP tour. Its importance here is that it can be computed efficiently and provides a lower bound on the optimal TSP cost.
+
+\subsection{Metric assumptions}
+The two-approximation is applied to complete graphs with finite, nonnegative, symmetric edge weights satisfying the triangle inequality:
+\begin{equation}
+d(u,w)\leq d(u,v)+d(v,w).
+\end{equation}
+We generate uniform random points in a two-dimensional square and use Euclidean distances. This constructs a metric directly. Assigning independent random edge weights would not justify the shortcutting argument. A disconnected graph or a graph with missing shortcut edges is outside this experiment's input domain.
+
+\subsection{Research problem and design hypothesis}
+Prompt compression and speculative verification allocate a limited computational budget to a larger set of linguistic alternatives. The central research question is whether a sparse global graph can organize this allocation while retaining explicit local coverage. We investigate two decision units: complete input segments, represented by sentence embeddings, and token candidates at a fixed decoding depth, represented by normalized input embeddings.
+
+For corpus segments $C=\{c_1,\ldots,c_n\}$, let $A$ be the protected indices, $b_i$ a segment token cost, and $d$ the chordal distance. A natural design objective is
+\begin{equation}
+\min_{K\subseteq\{1,\ldots,n\}}\sum_{k\in K}b_k
+\quad\text{subject to}\quad A\subseteq K,\qquad
+\max_i\min_{k\in K}d(e_i,e_k)\leq\varepsilon.
+\end{equation}
+This objective formalizes the token-budget and geometric-cover trade-off. The implemented greedy rule constructs a feasible representative set; it does not solve the weighted minimization. Moreover, tokenization of concatenated text is measured directly because boundary effects mean that individual token costs need not add exactly.
+
+Operating above a fixed Byte-Pair Encoding (BPE) tokenizer (\code{cl100k\_base}) is a deliberate architectural choice. Finding an optimal BPE merge sequence for corpus compression utility is APX-complete, with greedy BPE bounded in the worst case between $1/3$ and $(1-e^{-2})/2\approx 0.4324$~\cite{kozma2026}; meanwhile, altering a pretrained model's vocabulary invalidates its embedding matrix, and minimizing segmentation length alone does not guarantee downstream task accuracy~\cite{schmidt2024}. Removing redundant input segments before tokenization reduces BPE token budgets without retraining model weights or merge tables.
+
+For token candidates, the analogous decision selects a smaller proposal set before target scoring. Our design hypothesis is that geometric locality can complement probability ranking: the radius limits which alternatives compete, while cumulative path probability determines their priority. The MST has different operational roles in the two procedures: it determines the corpus traversal order and certifies threshold connectivity in the candidate similarity graph (Figure~\ref{fig:pipeline}).
+\reportfigure{0.98}{fig_architecture_pipeline.pdf}{End-to-end pipeline connecting classical TSP and MST verification through chordal metric repair to anchor-protected corpus compression and thresholded MST token-tree pruning.\label{fig:pipeline}}
+
+\subsection{Contributions and evaluation questions}
+The study contributes an implemented and analyzed metric-selection framework with three linked results:
+\begin{enumerate}
+\item A classical benchmark suite cross-checks exact TSP solvers and MST algorithms, and connects the two-approximation proof to explicit metric counterexamples.
+\item An anchor-constrained corpus procedure provides a covering guarantee for every omitted segment. Controlled ordering comparisons measure how its traversal choice affects the retained text.
+\item A probability-ordered candidate procedure uses MST threshold components without altering the corresponding direct radius-selection rule. Experiments expose the resulting trade-off between scoring latency and retained probability mass on two language models.
+\end{enumerate}
+The evaluation therefore asks whether the implementations satisfy their mathematical guarantees, how selection varies with radius and traversal order, and how much measured candidate-scoring work is removed. This frames the contribution as a concrete algorithmic design and evaluation within ongoing graph-based and semantic inference research~\cite{ragp2026,semanticspec2026,esp2026}, with end-to-end text generation evaluation left for future work.
+\section{Algorithm Explanation}
+\subsection{Graph representations}
+The dense representation stores an $n\times n$ NumPy array of 64-bit floating-point weights. A weight lookup is constant time, and the array occupies $8n^2$ bytes of numeric storage. Undirected symmetry reduces the number of independent values but does not reduce the allocated full matrix. Dense arrays are suitable for complete Euclidean and embedding-distance graphs.
+
+The adjacency-list representation stores a list of neighbor--weight pairs for each vertex. Its asymptotic storage is $\Theta(n+m)$, where $m=|E|$. Looking up a particular neighbor requires an $O(\deg(u))$ scan in this implementation. Python lists, tuples, integers, and floats carry object overhead, so an adjacency list can use more memory than a dense numeric matrix even at moderately sparse densities. We therefore measure the representation as implemented instead of inferring its memory from asymptotic notation alone.
+
+The representation benchmark compares array copying against building Python neighbor lists from the same weighted graph. It is not a comparison of two identical low-level allocation strategies. Its memory accounting reports the NumPy buffer versus an estimate of Python list and tuple objects; it excludes unrelated process memory and shared coordinate storage.
+
+\subsection{Exact TSP by permutation search}
+The brute-force solver fixes vertex zero, enumerates permutations of the remaining vertices, and skips a permutation when its first vertex exceeds its last vertex. Each surviving permutation represents one orientation of a symmetric tour. The best valid closed tour is returned.
+
+Partial-cost early stopping is safe under nonnegative weights: adding further edges cannot make a partial sum smaller. It is not justified for arbitrary negative edge weights. The public benchmark uses nonnegative Euclidean distances, and the solver has a default size guard to prevent accidental factorial runs beyond eleven vertices.
+
+\subsection{Held--Karp dynamic programming}
+The second exact solver reuses the optimal costs of shared subproblems~\cite{heldkarp1962}. Let $F(S,j)$ be the minimum cost of a path starting at zero, visiting exactly the nonzero vertices in $S$, and ending at $j\in S$. The recurrence is
+\begin{align}
+F(\{j\},j)&=d(0,j),\\
+F(S,j)&=\min_{i\in S\setminus\{j\}}\left[F(S\setminus\{j\},i)+d(i,j)\right],\\
+\mathrm{OPT}&=\min_{j\ne0}\left[F(V\setminus\{0\},j)+d(j,0)\right].
+\end{align}
+The implementation encodes subsets as bitmasks and keeps predecessor entries for reconstruction. The main 1,000-graph benchmark uses Held--Karp as its exact reference solver. A separate verification script checks all 1,000 graphs with the brute-force solver as well, confirming identical optimal tour costs.
+
+\subsection{Kruskal and Prim}
+Kruskal's algorithm sorts undirected edges by weight and accepts an edge if its endpoints are in different connected components~\cite{kruskal1956}. A disjoint-set union (DSU) structure uses path compression and union by rank. Accepting edges in this manner avoids cycles and stops after $n-1$ edges on connected inputs.
+
+Dense Prim maintains the cheapest edge connecting each unvisited vertex to the growing tree~\cite{prim1957}. It repeatedly selects the smallest key and updates all remaining keys from the selected matrix row. Heap Prim implements the same greedy cut rule over adjacency lists using a priority queue. The benchmark cross-checks Kruskal against dense Prim, and the test suite also compares heap Prim.
+
+Both greedy algorithms are justified by the cut property: a minimum-weight edge crossing a cut that respects the current forest can be included in an MST. Different tie-breaking rules may return different edge sets with the same optimal total weight.
+
+\subsection{Constructing a metric TSP tour}
+We root the MST at zero, traverse it in depth-first preorder, and close the resulting vertex order back to zero. The conceptual full walk traverses every tree edge twice. The preorder tour skips repeated vertices; the triangle inequality prevents these shortcuts from increasing cost.
+\begin{algorithm}[htbp]
+\caption{Metric TSP approximation by MST preorder}
+\begin{algorithmic}[1]
+\Require Complete metric graph $G$, root $r$
+\State $T\gets\operatorname{Prim}(G,r)$
+\State $\pi\gets\operatorname{DFSPreorder}(T,r)$
+\State \Return the closed tour $\pi$ followed by $r$
+\end{algorithmic}
+\end{algorithm}
+\FloatBarrier
+
+\subsection{Metric geometry for language embeddings}
+\reportfigure{0.96}{fig0_graph_and_metric.pdf}{Left: reference ten-vertex Euclidean instance showing the Prim/Kruskal MST (cost 243.37), exact Held--Karp tour (336.46), and MST preorder shortcut tour (421.19, ratio 1.2518). Right: the $45^\circ\text{--}45^\circ\text{--}90^\circ$ unit-circle test contrasting raw cosine failure ($0.586 < 1.000$) against the valid chordal metric ($1.531 \geq 1.414$).}
+\FloatBarrier
+For a nonzero vector $x$, write $\hat x=x/\|x\|_2$. Cosine dissimilarity and chordal distance are related by
+\begin{align}
+d_{\cos}(x,y)&=1-\hat x\cdot\hat y,\\
+d_{\mathrm{ch}}(x,y)&=\|\hat x-\hat y\|_2=\sqrt{2d_{\cos}(x,y)}.
+\end{align}
+Cosine dissimilarity is proportional to squared Euclidean distance, which need not satisfy the triangle inequality. For unit vectors at angles $0$, $45$, and $90$ degrees,
+\begin{align}
+d_{\cos}(u,v)+d_{\cos}(v,w)&=2-\sqrt2\approx0.5858,\\
+d_{\cos}(u,w)&=1.
+\end{align}
+Chordal distance inherits the Euclidean triangle inequality on the unit sphere. Angular distance $\arccos(\hat x\cdot\hat y)/\pi$ is another metric there. Zero vectors require a separate policy because they cannot be normalized to the unit sphere.
+
+The chordal transformation is strictly increasing in cosine dissimilarity. It preserves nearest-neighbor order and the possible MST edge orderings, subject to tie-breaking. Its benefit is a valid metric interpretation and its associated bounds, rather than an automatic change in which nearest neighbors are found.
+
+\subsection{Anchor-protected corpus compression}
+The compressor takes ordered text segments, an optional query, an anchor fraction, and a radius $\varepsilon$. The \code{all-MiniLM-L6-v2} sentence encoder maps segments to normalized 384-dimensional vectors. The first and last segments are protected, then query-ranked segments are added until the anchor budget is reached. Without a query, ranking uses similarity to the corpus centroid. In the 36-segment experiment the budget is nine anchors.
+
+Dense Prim constructs an MST of the complete chordal graph. DFS starts at the first protected index, and neighbors are ordered by edge weight. All anchors are inserted into the retained set before traversal. Each remaining segment is compared with its nearest retained representative. A segment within radius $\varepsilon$ is assigned to that representative; otherwise it becomes another representative. Retained text is restored to document order.
+\begin{algorithm}[htbp]
+\caption{Anchor-protected representative selection}
+\begin{algorithmic}[1]
+\Require Segments $C$, unit embeddings $e_i$, protected indices $A$, radius $\varepsilon$
+\State $D_{ij}\gets\|e_i-e_j\|_2$; $T\gets\operatorname{Prim}(D)$
+\State $\pi\gets\operatorname{DFSPreorder}(T,\min A)$
+\State $K\gets A$
+\For{each $u$ in $\pi$}
+ \If{$u\notin K$}
+  \State $r\gets\arg\min_{k\in K}D_{uk}$
+  \If{$D_{ur}\leq\varepsilon$}
+   \State Record representative $r$ for $u$
+  \Else
+   \State $K\gets K\cup\{u\}$
+  \EndIf
+ \EndIf
+\EndFor
+\State \Return segments indexed by $K$, sorted in original order
+\end{algorithmic}
+\end{algorithm}
+The MST determines a visit order. The final retained set is not itself a TSP tour, and no TSP approximation ratio is asserted for the compressed token count. Sentence embeddings provide the similarity signal, while protected query-ranked and boundary segments encode the retention policy. Keeping both rules explicit makes every compression decision transparent: each dropped segment records the kept representative that covers it and the exact distance between them.
+\FloatBarrier
+
+\subsection{MST pruning of token candidate trees}
+For each prompt, the autoregressive language model supplies the top-four next-token probabilities. Expanding three levels yields 64 leaf paths and 84 nonroot candidates. The same model supplies the candidate logits and the later scoring passes, so the experiment isolates candidate pruning without adding a separate trained draft model.
+
+A node stores its token ID, parent, depth, conditional probability, and cumulative path probability. At each depth, descendants of already-pruned parents are removed first. The remaining token IDs select rows of the model's input embedding matrix, which are normalized to compute chordal distances.
+
+We build an MST on these same-depth nodes and retain only edges of weight at most $\varepsilon$. Disjoint-set union partitions the resulting forest. Inside each component, nodes are processed in decreasing cumulative path probability. A node is pruned if a retained node is within the radius; otherwise it survives. The same rule is subsequently applied at the next depth. Edges in this auxiliary similarity graph differ from the directed parent--child edges of the language-model tree.
+
+Candidate token embeddings are context-independent input embeddings. Consequently, tokens at the same depth but under different histories may be close or identical even when their full continuations differ. The present procedure is a geometry-guided selection heuristic; its effect on completed answers requires evaluation at the sequence level.
+\begin{algorithm}[htbp]
+\caption{Thresholded chordal MST forest candidate pruning}
+\begin{algorithmic}[1]
+\Require Draft tree nodes $V$ up to depth $D$, input embeddings $W_E$, radius $\varepsilon$
+\State $P\gets\emptyset$ \Comment{Set of pruned node IDs}
+\For{depth $\ell = 1$ \textbf{to} $D$}
+ \State Remove any $v\in V_\ell$ whose parent belongs to $P$; let $U_\ell$ be remaining active nodes
+ \If{$|U_\ell|\leq 1$} \textbf{continue} \EndIf
+ \State Normalize token rows $e_v\gets W_E[\mathrm{tok}(v)]/\|W_E[\mathrm{tok}(v)]\|_2$ for $v\in U_\ell$
+ \State Compute chordal distances $D_{uv}\gets\|e_u-e_v\|_2$; $T_\ell\gets\operatorname{Prim}(D)$
+ \State Partition $U_\ell$ into connected components of $F_\ell(\varepsilon)=\{e\in T_\ell:w(e)\leq\varepsilon\}$ via DSU
+ \For{each component $C$ with $|C|>1$}
+  \State Sort $C$ by decreasing cumulative path probability $p_{\mathrm{cum}}$
+  \State $R\gets\emptyset$
+  \For{each $v\in C$}
+   \If{$R\neq\emptyset$ \textbf{and} $\min_{r\in R} D_{vr}\leq\varepsilon$}
+    \State $P\gets P\cup\{v\}$; record merge representative $\arg\min_{r\in R} D_{vr}$
+   \Else
+    \State $R\gets R\cup\{v\}$
+   \EndIf
+  \EndFor
+ \EndFor
+\EndFor
+\State \Return surviving candidate paths and pruned node set $P$
+\end{algorithmic}
+\end{algorithm}
+\FloatBarrier
+
+\section{Theoretical Analysis}
+\subsection{Complexity and computational trade-offs}
+\begin{table}[htbp]\centering\begin{singlespace}\small
+\caption{Core asymptotic costs on the stated representations}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+Method & Time & Additional storage \\ \midrule
+Brute-force TSP & $O(n!)$ & $O(n)$ \\
+Held--Karp & $O(n^2 2^n)$ & $O(n2^n)$ \\
+Kruskal & $O(m\log m)$ & $O(n+m)$ \\
+Dense Prim & $O(n^2)$ & $O(n)$ beyond matrix \\
+Heap Prim & $O((n+m)\log n)$ & $O(n+m)$ \\
+MST preorder & $O(n)$ after MST & $O(n)$ \\
+Chordal matrix & $O(n^2d)$ & $O(n^2)$ \\
+Corpus selection & $O(n^2)$ after distances & $O(n)$ beyond matrix \\
+\bottomrule\end{tabularx}\end{singlespace}\end{table}
+On a complete graph, $m=n(n-1)/2$, so dense Prim avoids sorting all $O(n^2)$ edges. On sparse graphs, adjacency lists and a heap or edge sort can be preferable. Dense pairwise geometry remains quadratic in memory: restricting the active corpus or candidate set is essential before scaling toward a full vocabulary.
+
+\subsection{General TSP hardness and the two-approximation}
+\begin{theorem}[Inapproximability of general TSP]
+If $\mathrm{P}\neq\mathrm{NP}$, then for any polynomial-time computable factor $\rho\geq 1$, no polynomial-time algorithm guarantees a $\rho$-approximation to general (non-metric) TSP.
+\end{theorem}
+\begin{proof}
+Suppose a polynomial-time $\rho$-approximation algorithm $\mathcal{A}$ exists for general TSP. Given an unweighted undirected graph $G=(V,E)$ with $n=|V|\geq 3$, construct a complete weighted graph $K_n$ on $V$ by setting $w(u,v)=1$ if $(u,v)\in E$ and $w(u,v)=\lceil\rho n\rceil+1$ otherwise. If $G$ admits a Hamiltonian cycle, then $\mathrm{OPT}(K_n)=n$, so $\mathcal{A}$ returns a tour of cost at most $\rho n$. If $G$ has no Hamiltonian cycle, every tour uses at least one non-edge and has cost at least $(n-1)+(\lceil\rho n\rceil+1)>\rho n$. Thus $\mathcal{A}$ decides Hamiltonian Cycle in polynomial time, contradicting $\mathrm{P}\neq\mathrm{NP}$.
+\end{proof}
+Restricting edge weights to satisfy the triangle inequality breaks this barrier:
+\begin{theorem}[Metric TSP two-approximation]
+For a complete nonnegative symmetric metric graph, the MST preorder cycle $H$ satisfies $\cost(H)\leq2\,\mathrm{OPT}$.
+\end{theorem}
+\begin{proof}
+Delete any edge from an optimal Hamiltonian cycle. The remaining path is a spanning tree, and nonnegative weights imply its cost is at most OPT. The minimum spanning tree $T$ therefore has cost at most OPT. Doubling the edges of $T$ produces a closed walk of cost exactly $2\cost(T)$. Shortcutting repeated vertices replaces subwalks with direct edges. Repeated application of the triangle inequality shows that each shortcut is no more expensive than the subwalk it replaces. The preorder Hamiltonian cycle thus has cost at most $2\cost(T)\leq2\,\mathrm{OPT}$.
+\end{proof}
+Experiments check the implementation on sampled instances; the proof supplies the guarantee for every input in the stated domain. The observed maximum need not approach two. Christofides improves the general metric bound to $3/2$ by matching odd-degree vertices~\cite{christofides1976}; later work improves that constant slightly~\cite{karlin2024}. These alternatives provide context rather than components of the implemented compressor.
+
+\subsection{What the corpus radius guarantees}
+\begin{proposition}
+Every segment has a retained representative within chordal radius $\varepsilon$. Distinct retained nonanchor representatives are more than $\varepsilon$ apart.
+\end{proposition}
+\begin{proof}
+A retained segment represents itself. A pruned segment was within the radius of a representative already in $K$, and retained representatives are never removed. When a nonanchor representative is added, its distance to every existing representative exceeds the radius. Applying this argument in insertion order establishes the separation property for every pair of retained nonanchors.
+\end{proof}
+For unit embeddings, the covering property is equivalent to a nearest-representative cosine of at least $1-\varepsilon^2/2$. At $\varepsilon=1.15$ this floor is $0.33875$. It is a precise geometric floor, not a guarantee that two passages contain identical facts.
+
+The triangle inequality additionally gives a packing interpretation. No closed ball of radius $\varepsilon/2$ can contain two retained nonanchors: their mutual distance would otherwise be at most $\varepsilon$. The number retained is therefore bounded by the number of such balls needed to cover the nonanchor points. Equivalently, $K$ forms a maximal independent dominating set of the chordal $\varepsilon$-proximity graph constrained to contain $A$, linking this greedy rule to proximity-graph prompt selection~\cite{kjorvezir2026}. This argument is independent of any claim that the MST uniquely optimizes the compressed subset; the greedy selection can depend on the traversal order.
+
+\subsection{Why the thresholded MST partition is valid}
+For two vertices $u,v$ in a weighted complete graph, every edge on their MST path has weight at most $d(u,v)$. If an edge on the path were heavier, adding $(u,v)$ and deleting that edge would yield a lighter spanning tree, a contradiction.
+
+Thus, whenever $d(u,v)\leq\varepsilon$, $u$ and $v$ remain in the same component after deleting MST edges above the radius. Points in different components cannot prune each other under the pairwise radius rule. Probability-ordered pruning within components therefore yields the same retained set as the corresponding all-pairs rule, provided the order and tie-breaking are consistent. The partition is lossless with respect to that selection rule; it does not mean the discarded token branches have zero effect on the model's output distribution. This MST property does not itself require the triangle inequality.
+
+\subsection{Scalability and alternatives}
+For a depth-$D$, width-$B$ tree, the number of leaves is $B^D$. The dense similarity stage at an active depth with $m_\ell$ nodes costs $O(m_\ell^2d)$ for geometry and $O(m_\ell^2)$ for dense Prim. Pruning at early depths can substantially reduce later active sets, but the proposed tree must first be generated in the present implementation.
+
+A sparse nearest-neighbor graph, approximate neighbor index, cached embeddings, and incremental tree construction are potential scaling directions. Restricting graph edges may change the complete-graph MST and the guarantees of the current threshold partition, so those changes require separate validation. A useful comparator is direct probability-ordered radius pruning without an MST, which the existing synthetic test checks for identical selection. For a single fixed radius on a small depth level, direct pairwise pruning avoids Prim's constant overhead; constructing $T_\ell$ once pays off when a decoder adjusts the pruning radius $\varepsilon$ across multiple thresholds in $O(m_\ell\alpha(m_\ell))$ time using the same tree, while the MST cycle property guarantees no cross-component pruning. Measuring its runtime against direct pairwise pruning would establish the exact crossover point.
+
+\section{Experimental Results and Reasoning}
+\subsection{Environment and reproducibility}
+All experiments were run on Windows 11 with Python 3.12.8, PyTorch 2.14.1+cu126, CUDA 12.6, an AMD Ryzen AI 9 HX 370 CPU, and an NVIDIA GeForce RTX 4070 Laptop GPU (8 GiB VRAM). Classical and token-scoring benchmarks were recorded on 29 November 2026, and the controlled 36-segment corpus experiment (\path{data/controlled_corpus.json}) was recorded on 30 November 2026. Because each stage targets a distinct workload, runtimes are reported per stage.
+
+The repository contains six Python modules for graphs, classical algorithms, metrics, corpus compression, token pruning, and serialization. The automated verification suite comprises 24 Python unit tests and 10 JavaScript visualization tests. They verify exact-solver agreement, graph representation equivalence, MST agreement, metric counterexamples (including the $n=18$ semicircle breakdown), anchor protection, parent-to-child pruning propagation, forest-to-pairwise equivalence, token accounting, and serialization.
+
+The full classical benchmark uses 1,000 independently seeded ten-vertex graphs with master seed 42. The metric tests use synthetic clustered vectors with bridge points and real corpus or token embeddings. The corpus benchmark contains 36 curated statements organized into twelve topic families with three related statements per family. Its construction and source categories are recorded in \path{data/controlled_corpus.json}. This is a controlled redundancy experiment, rather than a sampled production retrieval dataset. The token experiment uses three fixed prompts and two models, top-four branching, depth three, and five timed GPU forward passes per point after warmup and synchronization.
+
+\begin{table}[htbp]\centering\begin{singlespace}\small
+\caption{Hardware, software, and experimental protocol summary.}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Component & Specification / Protocol \\ \midrule
+CPU / GPU & AMD Ryzen AI 9 HX 370; NVIDIA GeForce RTX 4070 Laptop GPU (8 GiB VRAM) \\
+OS / Runtime & Windows 11; Python 3.12.8, PyTorch 2.14.1+cu126, CUDA 12.6 \\
+Classical suite & 1,000 Euclidean 10-vertex graphs (master seed 42); BF, Held--Karp, Kruskal, Prim \\
+Corpus dataset & 36 curated segments across 12 topic families (\code{all-MiniLM-L6-v2}, \code{cl100k\_base}) \\
+Token scoring & GPT-2 (124M) and Qwen2.5-0.5B; 3 prompts, $B=4$, $D=3$, 5 synchronized GPU passes \\
+Verification & 24 Python unit tests (\code{pytest}) and 10 JavaScript visualization tests (\code{node --test}) \\
+\bottomrule\end{tabularx}\end{singlespace}\end{table}
+
+\subsection{Graph representation results}
+\GraphTable
+At 1,000 vertices, the matrix's numeric storage is 7.63 MiB at every density. At target density 0.05, the Python list estimate is about 0.76 times the matrix; at 0.25 it is about 3.66 times the matrix. The list's favorable asymptotic bound is therefore not a promise of lower memory for every finite Python graph. Matrix edge lookups are faster on the measured configurations. Neighbor scans have a different access pattern and should be interpreted separately.
+\FloatBarrier
+
+\subsection{Classical verification and scaling}
+\ClassicalTable
+There are $10\cdot9\cdot8=720$ ordered distinct triples per graph, giving 720,000 checks across the batch. Zero triangle violations confirm the generated instances' intended metric behavior. Prim and Kruskal agree in total weight, and all measured tours satisfy the theoretical bound. The ratio's standard deviation describes variation across instances, not uncertainty in the theorem. A cross-check running both brute force and Held--Karp on all 1,000 graphs produces zero solver disagreements and zero invalid tours, reproducing the exact mean and maximum ratios. Across all seven corpus radii, every run retains all anchors and keeps every dropped segment within its target covering radius.
+\reportfigure{0.82}{fig2_1000_graphs_ratio.pdf}{Distribution of the measured approximation ratio. The vertical line at two is the theoretical upper bound, not an estimated threshold.}
+\ScalingTable
+\reportfigure{0.82}{fig1_complexity_scaling.pdf}{Measured scaling for permutation search, Held--Karp, and the MST preorder approximation. Different algorithm grids are sampled; absent points are not extrapolated measurements.}
+\ExtrapTable
+The extrapolation divides the measured ten-vertex runtime by its symmetric tour count and multiplies by the larger tour count. It is illustrative: per-tour work, Python overhead, partial-cost stopping, and instance structure change with size. It does not establish a universal fifteen-city or twenty-city hardware limit. Held--Karp extends exact verification to fifteen vertices in the measured grid without requiring factorial enumeration at that size.
+\FloatBarrier
+
+\subsection{Cosine failure and chordal repair}
+The analytical triangle has cosine excess $\sqrt2-1\approx0.414214$. In the ten-node semicircle stress test, the cosine preorder tour costs 4.684826 times the MST, so the intermediate $H\leq2T$ step fails. Its ratio to the exact optimum on that particular instance is 1.276323, which does not violate $H\leq2\,\mathrm{OPT}$. Keeping these two denominators distinct prevents an incorrect claim about the ten-node test.
+
+Analytically, however, cosine dissimilarity breaks \emph{both} $H\leq 2T$ and the approximation bound $H\leq 2\,\mathrm{OPT}$ as $n$ grows. Placing $n$ unit vectors evenly along a semicircle with angular step $\Delta=\pi/(n-1)$ yields MST weight $T=(n-1)(1-\cos\Delta)=\frac{\pi^2}{2(n-1)}+O(n^{-3})$ and preorder tour cost $H=T+2\to 2$. Meanwhile, a zig-zag Hamiltonian cycle visiting alternate vertices along the arc and returning along the skipped vertices satisfies
+\begin{equation}
+\mathrm{OPT}\leq (n-2)(1-\cos 2\Delta)+2(1-\cos\Delta)=\frac{2\pi^2}{n-1}+O(n^{-2}).
+\end{equation}
+Consequently, under raw cosine dissimilarity both $H/T=1+\frac{4(n-1)}{\pi^2}+O(n^{-1})=\Theta(n)$ and $H/\mathrm{OPT}\geq \frac{n-1}{\pi^2}+\frac{1}{4}+O(n^{-1})=\Theta(n)$ diverge without bound. Evaluating Held--Karp directly at $n=18$ confirms that cosine dissimilarity violates the $2$-approximation bound itself ($T=0.2895$, $\mathrm{OPT}=1.1145$, $H=2.2895$, $H/T=7.909$, and $H/\mathrm{OPT}=2.0543>2.0$), whereas chordal and angular distances maintain $H/\mathrm{OPT}=1.0000$ (Figure~\ref{fig:semicircle}).
+\reportfigure{0.96}{fig_semicircle_scaling.pdf}{Exact semicircle scaling across $n\in\{4,\ldots,18\}$ computed via dense Prim and Held--Karp: raw cosine breaks the intermediate tree-doubling bound ($H\leq 2T$) immediately and crosses the $2$-approximation optimality ceiling ($H\leq 2\,\mathrm{OPT}$) at $n=18$ ($2.0543>2.0$), while chordal and geodesic distances stay strictly valid.\label{fig:semicircle}}
+
+Chordal scoring on the ten-node semicircle gives $H/T=1.639863$ and $H/\mathrm{OPT}=1$. Angular scoring gives $H/T=2$ and $H/\mathrm{OPT}=1$. The constructed 384-dimensional sample contains 977 cosine violations in 294,030 sampled distinct triples; chordal and angular metrics contain none. The controlled 36-segment corpus is checked exhaustively over 42,840 ordered distinct triples; no violations occur for the three distances on these embeddings. The finite absence of cosine violations does not remove the general counterexample.
+
+\subsection{Corpus compression and ordering controls}
+The operating-point rule selects the greatest token reduction among the tested radii whose centroid cosine is at least 0.92. On the 36-segment corpus this selects $\varepsilon=1.05$: 15 of 36 segments and all nine anchors survive, reducing 673 BPE tokens to 265 (60.624 percent). Centroid cosine is 0.92666, mean nearest-representative cosine is 0.75227, and query-to-centroid cosine changes from 0.59643 to 0.67113. The operating point is a threshold-based experimental choice, not a learned or globally optimal radius.
+\CorpusTable
+For normalized segment embeddings $e_i$, let $\bar e_C$ and $\bar e_K$ be the normalized means of the original and retained embeddings. The two corpus measures are
+\begin{align}
+F_{\mathrm{centroid}}&=\bar e_C\cdot\bar e_K,\\
+F_{\mathrm{coverage}}&=\frac1n\sum_{i=1}^n\max_{k\in K}e_i\cdot e_k.
+\end{align}
+The radius provides a worst-case geometric certificate, while these averages describe the observed retained set. They measure complementary aspects of the embedding geometry. Topic-family representation adds an independent annotation check: a family counts as represented when at least one of its three statements survives. Since statements within a family can contain distinct details, this count is a topic-retention measure, not factual-answer accuracy.
+\reportfigure{0.72}{fig3_compression_pareto.pdf}{Controlled-corpus compression frontier. Each point is a measured radius setting; the operating point satisfies the preselected centroid threshold of 0.92.}
+\reportfigure{0.92}{fig_corpus_mst_map.pdf}{Two-dimensional PCA display of the 36-segment controlled corpus showing the 35-edge chordal MST backbone, the nine protected anchors, six additional kept representatives, and cover assignments for all 21 pruned segments at $\varepsilon=1.05$. All distances and pruning decisions are computed in the full 384-dimensional chordal space.\label{fig:corpus-map}}
+
+Figure~\ref{fig:corpus-map} visualizes the resulting cover on the 36-segment corpus at $\varepsilon=1.05$. Because evaluating an \code{all-MiniLM-L6-v2} selector solely with its own embedding centroid can introduce circularity, we conduct an independent semantic evaluation using \code{bert-base-uncased} (layer~9 contextual token embeddings, segment-encoded to avoid 512-token truncation) with exact greedy cosine BERTScore~\cite{bertscore2020} and word-level ROUGE-L~\cite{rouge2004} across all seven radii (Table~\ref{tab:bertscore-sweep}) and all four ordering controls at $\varepsilon=1.05$ (Table~\ref{tab:bertscore-controls}).
+\BERTScoreSweepTable
+\BERTScoreControlTable
+This evaluation shows what geometric covering adds. Across the sweep, BERTScore Precision stays at 1.0000 (every retained token belongs to the source corpus), while BERTScore F1 remains 0.9043 (Recall 0.8253, ROUGE-L 0.5758) even after cutting 60.62 percent of BPE tokens at $\varepsilon=1.05$. Among the ordering controls, MST preorder and document order produce virtually identical compression and semantic retention (0.9043 vs.\ 0.9050 BERTScore F1; 10/12 topics), while query order retains one additional segment and topic family (0.9164 F1, 11/12 topics). By contrast, a query top-$k$ baseline keeping the same 15 segments uses fewer tokens (252) but breaks the geometric radius ($1.2316>1.05$), drops to 9/12 topics, and loses 3.12 BERTScore F1 points and 5.05 BERTScore Recall points relative to MST covering (0.8731 F1, 0.7748 Recall). Thus query relevance alone clusters on redundant statements and under-covers the source document, whereas the chordal covering constraint preserves broader semantic recall. This small experiment establishes a controllable, independently evaluated selection method without claiming universal superiority of MST traversal over all other valid covering orders.
+
+Compression with precomputed embeddings takes 0.6533 ms at the selected point. Segment and query encoding takes 752.708 ms, excluding one-time model loading. These stages must remain separate when evaluating caching and amortization. The 36-segment corpus has 537 whitespace-delimited words before selection and 216 afterward; average token density changes slightly from 1.2533 to 1.2269 tokens per word. Segment deletion operates above a fixed tokenizer and does not change its vocabulary or merge rules.
+\FloatBarrier
+
+\subsection{Candidate-tree scoring results}
+\TokenTableGPT
+\TokenTableQwen
+The baseline score batch has 64 paths. At radius 1.25, GPT-2 keeps an average of one maximal path and 5.415 percent of the original tree's leaf mass. Qwen keeps 9.33 paths and 30.987 percent of that mass. The corresponding mean net scoring speedups in the reference run are $3.192\times$ and $2.661\times$. A less aggressive radius of 0.75 retains 67.419 and 75.352 percent of the candidate leaf mass, with speedups of $1.556\times$ and $1.341\times$. The fastest point therefore represents a particular cost--coverage trade-off rather than an unconditional quality-preserving optimum.
+\reportfigure{0.96}{fig_token_tree_visual.pdf}{Concrete depth-3 GPT-2 candidate tree for Prompt~0 at $\varepsilon=0.90$: removing two redundant depth-1 tokens (\texttt{"the"}, \texttt{"a"}) removes their subtrees and leaves 17 of 84 candidate nodes and 11 of 64 maximal paths (30.4\% leaf probability mass retained).\label{fig:token-tree}}
+\reportfigure{0.96}{fig4_pruning_speedup.pdf}{Reference verification-stage speedup alongside candidate pruning and retained leaf mass for each model.}
+Figure~\ref{fig:token-tree} illustrates how depth-wise thresholded MST pruning and parent-to-child pruning remove redundant candidate subtrees on Prompt~0 before GPU scoring. For each prompt and threshold, the code computes
+\begin{equation}
+S_{\mathrm{net}}=\frac{t_{\mathrm{full\ score}}}{t_{\mathrm{pruned\ score}}+t_{\mathrm{CPU\ prune}}}.
+\end{equation}
+The table reports the mean of these per-prompt ratios; dividing the displayed mean latencies need not reproduce the mean ratio exactly. In Table~\ref{tab:token0}, GPT-2's mean scoring latency rises slightly at $\varepsilon=1.05$ (9.05 ms vs.\ 7.89 ms at $\varepsilon=0.90$) even as mean net speedup rises from 2.47 to 2.64: Prompt~1 experienced a transient laptop-GPU scheduling spike (13.92 ms for 9 paths, net ratio 0.967), whereas Prompts~0 and~2 accelerated to $3.25\times$ and $3.71\times$. The measured score is a real batched forward pass on the language model, with warmup and CUDA synchronization. The prompt is included in each path, and the implementation does not share a cached prompt prefix (KV cache) across candidates in the batch. Draft construction, tokenization, batch assembly, and an acceptance loop are not included in this net ratio.
+
+Retained mass is computed as the sum of cumulative probabilities of surviving depth-three leaves divided by the sum over the original top-four tree's leaves. It is conditional coverage of that candidate tree, not coverage of all possible model continuations. Maximal surviving paths can be shorter when all their children are removed; their scoring cost and the fixed-depth leaf-mass measure describe different aspects of the selected tree.
+\FloatBarrier
+
+\subsection{Embedding geometry differences and radius calibration}
+In neural language models, token embeddings often cluster into a narrow cone rather than spreading evenly over the sphere, a property known as anisotropy~\cite{ethayarajh2019}. The active unique GPT-2 token sample has mean pairwise cosine 0.26507 and mean chordal distance 1.20947, whereas Qwen's corresponding values are 0.03475 and 1.38757. A common absolute threshold therefore acts differently on the two models, though input-token embeddings and contextual hidden states are distinct spaces.
+
+Since the square-root transformation is concave, Jensen's inequality gives
+\begin{equation}
+\mathbb E[d_{\mathrm{ch}}]\leq\sqrt{2(1-\mathbb E[\cos\theta])}.
+\end{equation}
+This motivates a candidate scale $\varepsilon(\alpha)=\alpha\sqrt{2(1-\bar c)}$. The current implementation sweeps fixed radii; it does not evaluate this adaptive schedule. Establishing an optimal calibration would require an objective that combines accepted progress, quality, and time, with more prompts and model families.
+
+\section{Research Positioning and Inference Integration}
+\subsection{Relation to current compression and graph research}
+Prompt compression is an established research problem with several distinct optimization targets. LLMLingua-2 learns token retention through a distilled classification objective~\cite{llmlingua2}; our method selects complete segments using a fixed encoder and an explicit geometric radius. RAGP represents textual dependencies and semantic relations as a multiplex graph and prunes it using L\'{e}vy-walk exploration~\cite{ragp2026}. Its graph construction and selection rule differ from the complete chordal graph and MST-ordered covering procedure examined here.
+
+More closely aligned with our geometric covering rule, Kjorvezir et al.\ formulate LLM benchmark compression as Maximum Independent Set selection on embedding proximity graphs~\cite{kjorvezir2026}. Our anchor-protected chordal compressor constructs an analogous maximal independent dominating set under fixed anchors, and our controlled ordering experiments reinforce their central empirical caution: embedding proximity captures topic structure but does not by itself establish interchangeable meaning.
+
+StructLens constructs maximum spanning structures from contextual residual representations to analyze token organization and layer relationships~\cite{structlens2026}. This provides direct evidence that spanning-tree structure is useful in language-model research, but its representation, graph objective, and evaluation differ from our minimum-distance selection graph. The relevant connection is structural modeling of representations, rather than an inherited compression or decoding guarantee.
+
+Tokenization research addresses another layer. PathPiece minimizes segmentation length for a fixed vocabulary and evaluates the relationship between tokenization and model performance~\cite{schmidt2024}. Theoretical work on BPE analyzes compression utility over merge sequences~\cite{kozma2026}. Our fixed-tokenizer measurements concern selecting input segments, so their results supply context for the token budget rather than approximation guarantees for our algorithm.
+
+\subsection{Relation to speculative and semantic generation}
+Speculative decoding separates candidate proposal from target verification~\cite{leviathan2023}. EAGLE-3 improves learned drafting using target features~\cite{eagle3}, while DART combines parallel future-position prediction with continuity-aware tree pruning~\cite{dart2026}. ESP develops training-free multi-token prediction through embedding-space probing~\cite{esp2026}. These methods show that proposal construction and pruning remain active design questions; they also evaluate accepted progress and full generation, beyond the scoring-stage measurement used here.
+
+SemanticSpec is particularly relevant to the motivating objective of reducing computation over alternatives with related meanings. It evaluates semantic sequences using a predictor based on internal hidden states~\cite{semanticspec2026}. Our token pruner instead uses static input-token geometry to allocate the candidate set. These are different semantic signals. Their relationship motivates evaluating contextual or sequence-level representations as replacements for the current distance signal, rather than assuming that nearby input embeddings establish continuation equivalence.
+
+This report combines anchor-protected metric covering for input text with thresholded MST component pruning for token candidates, backed by proofs, ordering controls, and measured trade-offs. It does not depend on claiming that MSTs, graph compression, or semantic generation were introduced here for the first time.
+
+\subsection{Proposal pruning and output correctness}
+A pruned proposal can still participate in an exact sampler when verification and correction use the actual proposal distribution. For a standard single-token speculative step with target distribution $p$ and proposal $q$, the acceptance probability is
+\begin{equation}
+\alpha(v)=\min\{1,p(v)/q(v)\},\qquad v\sim q.
+\end{equation}
+Upon rejection, the verifier samples from the normalized positive residual. The two outcomes contribute the following unconditional mass:
+\begin{equation}
+\min\{p(v),q(v)\}+[p(v)-q(v)]_+=p(v).
+\end{equation}
+This identity preserves the target distribution in the single-token case~\cite{leviathan2023}. For a tree verifier, the guarantee requires a corresponding derivation for its proposal, acceptance, and fallback rules.
+
+The current implementation isolates candidate pruning and GPU scoring. It builds and scores real candidate paths, but does not yet run a full token-acceptance loop to generate complete answers. The systems-level objective for such an integration is
+\begin{equation}
+R(\varepsilon)=\mathbb E[A_\varepsilon]/T_\varepsilon,
+\end{equation}
+where $T_\varepsilon=t_{\mathrm{draft}}+t_{\mathrm{filter}}+t_{\mathrm{verify}}+t_{\mathrm{correct}}$ and $A_\varepsilon$ is useful accepted output per iteration. This equation makes the research question operational: removing candidate work improves full throughput only when the reduction in time compensates for any reduction in accepted progress. Retained tree mass is a diagnostic for that trade-off; accepted progress must be measured directly.
+
+\subsection{Evaluation scope and next experiments}
+The controlled corpus supports reproducible controlled tests, with explicit topic structure and ordering controls. Generalization requires naturally occurring retrieval corpora with answers depending on unique facts, quantities, and negation. The candidate study uses three related prompts and two comparatively small language models. Repeated timed forward passes reduce local timing noise, but run-to-run variance and workload diversity remain to be characterized.
+
+The next experiment should compare equal token or verification budgets across query ranking, direct radius selection, probability-only pruning, and the MST procedures. A complete verifier should report accepted tokens per second, total time to answer, and task performance under the same hardware and decoding settings. These measurements test the central hypothesis directly and provide a clear route from the present geometric framework to a complete inference system.
+
+\section{Conclusion}
+Minimum spanning trees provide a useful bridge between exact classical reasoning and selection under language-model compute budgets. The classical implementation verifies the metric TSP construction against exact solutions on 1,000 graphs. In the language-model applications, the MST supplies a traversal for anchor-constrained corpus covering and a threshold-connectivity certificate for probability-ordered candidate selection.
+
+The corpus experiment achieves 60.624 percent input-token reduction at its selected operating point while preserving its geometric cover, protected anchors, and an independent \code{bert-base-uncased} BERTScore F1 of 0.9043 ($+3.12$ F1 points above a matched 15-segment query top-$k$ baseline). Ordering controls show why budget, query alignment, and topic representation must be evaluated together. Candidate-scoring experiments demonstrate measurable savings on GPT-2 and Qwen2.5-0.5B, with retained mass exposing the associated allocation trade-off.
+
+The resulting contribution is a transparent, reproducible metric-selection method with proofs, implementation checks, and empirical controls. Its relevance to contemporary graph compression, semantic generation, and training-free token prediction is supported by primary research. Connecting its geometric decisions to accepted tokens per step and downstream task performance is the next substantive step in evaluating the proposed inference method.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{singlespace}\bibliographystyle{../IEEEbib}\bibliography{../refs}\end{singlespace}
+\clearpage\appendix
+\section{Implementation and Reproduction}
+\subsection{Module map}
+\begin{singlespace}\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.46\linewidth}p{0.49\linewidth}@{}}\toprule
+Module & Responsibility \\ \midrule\endhead
+\path{src/tsp_mst/graphs.py} & Matrix and adjacency-list representations; Euclidean graph generation; memory and lookup benchmarks.\\
+\path{src/tsp_mst/classical.py} & Exact TSP, DSU, Prim, Kruskal, preorder approximation, scaling and graph-bound checks.\\
+\path{src/tsp_mst/metrics.py} & Normalization, three distances, triangle-inequality checks and semicircle stress test.\\
+\path{src/tsp_mst/corpus_compression.py} & Embeddings, query anchors, MST ordering, representative selection and token counts.\\
+\path{src/tsp_mst/token_pruning.py} & Real top-k tree construction, depth-wise pruning, embedding geometry checks and GPU score timings.\\
+\path{scripts/verify_alignment.py} & Brute-force cross-check across 1,000 graphs and corpus covering checks.\\
+\path{scripts/eval_bertscore.py} & Independent \code{bert-base-uncased} (layer 9) BERTScore and ROUGE-L evaluation across radii and controls.\\
+\path{scripts/build_course_report_data.py} & Tables generated from benchmark JSONs and a hash manifest.\\
+\bottomrule\end{longtable}\end{singlespace}
+\subsection{Core MST implementation excerpts}
+The classical MST routines in \path{src/tsp_mst/classical.py} implement Kruskal's edge-sorted union-find algorithm ($O(m\log m)$) and vectorized dense Prim ($O(n^2)$):
+\begin{singlespace}\footnotesize
+\begin{verbatim}
+def mst_kruskal(graph) -> MSTResult:
+    edges = sorted(graph.edges(), key=lambda e: e[2])
+    dsu = DisjointSetUnion(graph.num_vertices)
+    mst_edges, total, target = [], 0.0, graph.num_vertices - 1
+    for u, w_node, weight in edges:
+        if dsu.union(u, w_node):
+            mst_edges.append((u, w_node, weight))
+            total += weight
+            if len(mst_edges) == target:
+                break
+    return MSTResult(mst_edges, float(total), ms, "kruskal")
+
+def mst_prim_dense(graph: AdjacencyMatrixGraph, start: int = 0):
+    v, w = graph.num_vertices, graph.weights
+    in_mst = np.zeros(v, dtype=bool)
+    min_key = np.full(v, np.inf, dtype=np.float64)
+    parent = np.full(v, -1, dtype=np.int64)
+    min_key[start] = 0.0
+    mst_edges, total = [], 0.0
+    for _ in range(v):
+        u = int(np.argmin(np.where(in_mst, np.inf, min_key)))
+        key_u = float(min_key[u])
+        if not math.isfinite(key_u):
+            break
+        in_mst[u] = True
+        if parent[u] != -1:
+            p = int(parent[u])
+            mst_edges.append((min(p, u), max(p, u), key_u))
+            total += key_u
+        better = (~in_mst) & (w[u] < min_key)
+        min_key[better] = w[u][better]
+        parent[better] = u
+    return MSTResult(mst_edges, float(total), ms, "prim_dense")
+\end{verbatim}\end{singlespace}
+\subsection{Reproduction commands}
+Source code and benchmarks are archived at \url{https://github.com/sobhanb-eth/adanced-algorithms-msp-tsp-llm}. Run from the root:
+\begin{singlespace}\small
+\begin{verbatim}
+uv sync --locked
+uv run pytest -q
+uv run run-benchmarks --output-dir results/new_run
+uv run python scripts/verify_alignment.py
+uv run python scripts/eval_bertscore.py
+uv run python scripts/build_documents.py
+\end{verbatim}\end{singlespace}
+Writing a new benchmark run to a separate folder keeps the recorded files in \path{results/} intact. All tables and figures in this report are generated directly from those JSON files, whose SHA-256 hashes are listed in \path{paper/course_report/evidence_manifest.json}.
+
+\subsection{Interactive browser visualization}
+The visualization renders the graph construction and retained selections used in the study. Classical instances are solved in the browser; corpus and candidate-tree states are loaded from exported benchmark records. The three-dimensional corpus is a PCA projection for display, while distances and decisions are computed in the original embedding space. Selecting a node exposes its source text or token and its retention status.
+
+The report, oral defense slides, and interactive browser presentation (including the 84-second visual explainer film) read the same recorded benchmark data. This separation keeps the research claims tied to computed results while allowing the graphical explanation to be inspected independently of model execution.
+\end{document}
