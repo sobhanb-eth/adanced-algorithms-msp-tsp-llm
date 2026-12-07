@@ -124,7 +124,7 @@ test("recorded token trees expose per-depth Prim MST edges for forest visualizat
   assert.ok(baseline.per_depth_mst_edges && baseline.per_depth_mst_edges["1"].length === 3);
 });
 
-test("84-second explainer film defines 6 contiguous MathML acts, R2 fallback source, and poster asset", () => {
+test("visual explainer defines 6 contiguous MathML sections, fallback video source, and poster asset", () => {
   const storySrc = read("viz/story-film.js");
   const storyCtx = vm.createContext({});
   vm.runInContext(storySrc.slice(0, storySrc.indexOf("\nfunction createStoryFilm(")), storyCtx);
@@ -139,7 +139,6 @@ test("84-second explainer film defines 6 contiguous MathML acts, R2 fallback sou
     assert.equal(act.start, cursor);
     assert.ok(act.end > act.start);
     assert.ok(typeof act.label === "string" && act.label.length > 0);
-    assert.ok(typeof act.engine === "string" && act.engine.length > 0);
     assert.ok(typeof act.formulaText === "string" && act.formulaText.length > 0);
     assert.ok(typeof act.formulaMathML === "string" && act.formulaMathML.includes("<math"), "each act provides semantic MathML");
     assert.ok(typeof act.caption === "string" && act.caption.length > 0);

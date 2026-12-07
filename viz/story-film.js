@@ -1,4 +1,4 @@
-/* Keynote-grade 84-second Soft Matte Slate explainer film controller (Manim + Remotion MP4). */
+/* Visual explainer video controller. */
 
 var STORY_DURATION = 84;
 var STORY_VIDEO_FALLBACK_URL =
@@ -9,22 +9,20 @@ var STORY_ACTS = [
     id: 0,
     start: 0,
     end: 14,
-    label: "1 Plain English",
-    engine: "Remotion",
-    title: "How AI Reads English: Tokens & Meaning Maps",
+    label: "1 Foundations",
+    title: "How Language Models Represent Text: Tokens & Unit-Sphere Embeddings",
     formulaText: "x_i in S^(d-1), ||x_i||_2 = 1",
     formulaMathML:
       '<math display="block"><mrow><msub><mi mathvariant="bold">x</mi><mi>i</mi></msub><mo>&#x2208;</mo><msup><mi mathvariant="double-struck">S</mi><mrow><mi>d</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msup><mo>,</mo><mspace width="0.8em"/><msub><mrow><mo>&#x2225;</mo><msub><mi mathvariant="bold">x</mi><mi>i</mi></msub><mo>&#x2225;</mo></mrow><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow></math>',
     caption:
-      "Plain-English intro: Byte-Pair Encoding merges letters into subword tokens, and embeddings place similar words close together on a unit sphere."
+      "Byte-Pair Encoding merges letters into subword tokens, and embeddings place similar words close together on a unit sphere."
   },
   {
     id: 1,
     start: 14,
     end: 29,
     label: "2 TSP & MST",
-    engine: "Manim",
-    title: "The Delivery-Truck Problem (TSP) & Cheapest Road Network",
+    title: "Traveling Salesperson Complexity & Minimum Spanning Tree Bounds",
     formulaText: "w(H) <= 2 w(T) <= 2 w(OPT)",
     formulaMathML:
       '<math display="block"><mrow><mi>w</mi><mo>(</mo><mi>H</mi><mo>)</mo><mo>&#x2264;</mo><mn>2</mn><mspace width="0.16em"/><mi>w</mi><mo>(</mo><mi>T</mi><mo>)</mo><mo>&#x2264;</mo><mn>2</mn><mspace width="0.16em"/><mi>w</mi><mo>(</mo><mi mathvariant="normal">OPT</mi><mo>)</mo></mrow></math>',
@@ -36,8 +34,7 @@ var STORY_ACTS = [
     start: 29,
     end: 44,
     label: "3 Metric Repair",
-    engine: "Manim",
-    title: "The Broken Ruler Trap: Why Cosine Fails & the Chordal Fix",
+    title: "Why Raw Cosine Fails & Chordal Distance Restores the Metric",
     formulaText: "d_ch(u, v) = sqrt(2(1 - u^T v)) = ||u - v||_2",
     formulaMathML:
       '<math display="block"><mrow><msub><mi>d</mi><mi mathvariant="normal">ch</mi></msub><mo>(</mo><mi mathvariant="bold">u</mi><mo>,</mo><mi mathvariant="bold">v</mi><mo>)</mo><mo>=</mo><msqrt><mrow><mn>2</mn><mo>(</mo><mn>1</mn><mo>&#x2212;</mo><msup><mi mathvariant="bold">u</mi><mo>&#x22A4;</mo></msup><mi mathvariant="bold">v</mi><mo>)</mo></mrow></msqrt><mo>=</mo><msub><mrow><mo>&#x2225;</mo><mi mathvariant="bold">u</mi><mo>&#x2212;</mo><mi mathvariant="bold">v</mi><mo>&#x2225;</mo></mrow><mn>2</mn></msub></mrow></math>',
@@ -49,8 +46,7 @@ var STORY_ACTS = [
     start: 44,
     end: 59,
     label: "4 Corpus MST",
-    engine: "Remotion",
-    title: "Application 1: Trimming Duplicate Reading Without Losing Facts",
+    title: "Application 1: Anchor-Protected Corpus Compression",
     formulaText: "A <= K and min_{r in K} d_ch(x_i, x_r) <= eps",
     formulaMathML:
       '<math display="block"><mrow><mi>A</mi><mo>&#x2286;</mo><mi>K</mi><mspace width="0.9em"/><mtext>and</mtext><mspace width="0.9em"/><munder><mo>min</mo><mrow><mi>r</mi><mo>&#x2208;</mo><mi>K</mi></mrow></munder><mspace width="0.2em"/><msub><mi>d</mi><mi mathvariant="normal">ch</mi></msub><mo>(</mo><msub><mi mathvariant="bold">x</mi><mi>i</mi></msub><mo>,</mo><msub><mi mathvariant="bold">x</mi><mi>r</mi></msub><mo>)</mo><mo>&#x2264;</mo><mi>&#x03B5;</mi></mrow></math>',
@@ -62,8 +58,7 @@ var STORY_ACTS = [
     start: 59,
     end: 75,
     label: "5 Token Pruning",
-    engine: "Remotion",
-    title: "Application 2: Cutting Duplicate Word Branches While AI Writes",
+    title: "Application 2: Thresholded MST Token-Tree Pruning",
     formulaText: "F_l(eps) = { e in T_l : w(e) <= eps } -> argmax p_cum(v)",
     formulaMathML:
       '<math display="block"><mrow><msub><mi mathvariant="script">F</mi><mi>&#x2113;</mi></msub><mo>(</mo><mi>&#x03B5;</mi><mo>)</mo><mo>=</mo><mo>{</mo><mi>e</mi><mo>&#x2208;</mo><msub><mi>T</mi><mi>&#x2113;</mi></msub><mo>:</mo><mi>w</mi><mo>(</mo><mi>e</mi><mo>)</mo><mo>&#x2264;</mo><mi>&#x03B5;</mi><mo>}</mo><mo>&#x27F6;</mo><munder><mrow><mi mathvariant="normal">arg</mi><mspace width="0.14em"/><mi mathvariant="normal">max</mi></mrow><mrow><mi>v</mi><mo>&#x2208;</mo><mi>C</mi></mrow></munder><mspace width="0.2em"/><msub><mi>p</mi><mi mathvariant="normal">cum</mi></msub><mo>(</mo><mi>v</mi><mo>)</mo></mrow></math>',
@@ -74,14 +69,13 @@ var STORY_ACTS = [
     id: 5,
     start: 75,
     end: 84,
-    label: "6 Takeaway",
-    engine: "Remotion",
+    label: "6 Summary",
     title: "One Metric Graph Framework, Verified End-to-End",
     formulaText: "2.054x -> 1.000x | -60.62% BPE | 3.19x / 2.66x",
     formulaMathML:
       '<math display="block"><mrow><mn>2.054</mn><mo>&#x00D7;</mo><mo>&#x2192;</mo><mn>1.000</mn><mo>&#x00D7;</mo><mspace width="0.8em"/><mo>&#x00B7;</mo><mspace width="0.8em"/><mo>&#x2212;</mo><mn>60.62</mn><mo>%</mo><mspace width="0.2em"/><mi mathvariant="normal">BPE</mi><mspace width="0.8em"/><mo>&#x00B7;</mo><mspace width="0.8em"/><mn>3.19</mn><mo>&#x00D7;</mo><mo>/</mo><mn>2.66</mn><mo>&#x00D7;</mo></mrow></math>',
     caption:
-      "Complete pipeline summary: straight-line chordal distance + Prim's MST unlocks both −60.62% input compression and up to 3.19× speculative verification speedup."
+      "Straight-line chordal distance with Prim's MST supports both −60.62% input compression and up to 3.19× speculative candidate scoring speedup."
   }
 ];
 
@@ -129,7 +123,7 @@ function createStoryFilm() {
   function syncPlayState() {
     if (!videoEl) return;
     const isPlaying = !videoEl.paused && !videoEl.ended;
-    if (playLabel) playLabel.textContent = isPlaying ? "Pause" : "Play 84s Film";
+    if (playLabel) playLabel.textContent = isPlaying ? "Pause" : "Play";
     if (playIcon) {
       playIcon.setAttribute(
         "d",
@@ -173,7 +167,7 @@ function createStoryFilm() {
       });
       if (formulaOut) formulaOut.innerHTML = act.formulaMathML;
       if (captionOut) captionOut.textContent = act.caption;
-      if (engineBadge) engineBadge.textContent = `${act.label} · ${act.engine}`;
+      if (engineBadge) engineBadge.textContent = act.label;
     }
   }
 

@@ -5,11 +5,11 @@ M1 Advanced Algorithms (Topic 9: TSP Factorial Complexity & MST) · Academic Yea
 
 This repository is my M1 Advanced Algorithms project connecting classical Traveling Salesperson Problem (TSP) and Minimum Spanning Tree (MST) algorithms to two language-model efficiency problems: offline prompt corpus compression above a fixed BPE tokenizer, and online pruning of speculative token candidate trees.
 
-## Visual Explainer (84s, 1080p 60fps)
+## Visual Explainer
 
-[![Watch the 84-second 1080p 60fps explainer film (Manim proofs + Remotion motion)](https://pub-d51a0b4e59aa48ff913b0a9387f9c3f9.r2.dev/tsp-mst-llm/explainer_preview.gif)](https://pub-d51a0b4e59aa48ff913b0a9387f9c3f9.r2.dev/tsp-mst-llm/metric_graph_explainer.mp4)
+[![Visual explainer preview](https://pub-d51a0b4e59aa48ff913b0a9387f9c3f9.r2.dev/tsp-mst-llm/explainer_preview.gif)](https://pub-d51a0b4e59aa48ff913b0a9387f9c3f9.r2.dev/tsp-mst-llm/metric_graph_explainer.mp4)
 
-**[Watch the full 84-second 1080p 60fps explainer film (MP4, Cloudflare R2)](https://pub-d51a0b4e59aa48ff913b0a9387f9c3f9.r2.dev/tsp-mst-llm/metric_graph_explainer.mp4)** · Plain-English walkthrough of BPE tokenization, TSP factorial complexity, the `n = 18` cosine breakdown (`2.054x -> 1.000x`), corpus MST compression (`-60.62%` BPE), and GPT-2 / Qwen2.5 token-tree pruning (`3.19x` / `2.66x`).
+[Watch the visual explainer](https://pub-d51a0b4e59aa48ff913b0a9387f9c3f9.r2.dev/tsp-mst-llm/metric_graph_explainer.mp4) · Walkthrough of BPE tokenization, TSP factorial scaling, the `n = 18` cosine breakdown (`2.054x -> 1.000x`), corpus MST compression (`-60.62%` BPE), and GPT-2 / Qwen2.5 token-tree pruning (`3.19x` / `2.66x`).
 
 ## The Core Idea
 
@@ -59,7 +59,7 @@ Benchmarks were recorded on Windows 11 (AMD Ryzen AI 9 HX 370, NVIDIA RTX 4070 L
 │   └── export_*.py / revise_*.py        # Offline snapshot, viz lesson, and corpus-control helpers
 ├── tests/                               # 24 Python pytest tests + 10 Node.js visualization tests
 ├── results/                             # Reference benchmark JSONs, alignment report, and viz payloads
-├── viz/                                 # Interactive browser visualization (Three.js + GSAP, runs offline)
+├── viz/                                 # Interactive browser visualization (runs offline)
 └── paper/
     ├── course_report/
     │   ├── AA_M1_SobhanBahrami.tex      # UFAR / Université de Toulouse course report (uses all 9 figures)
@@ -115,7 +115,7 @@ uv run run-benchmarks --output-dir results/new_run
 ## Report and Interactive Visualization
 
 - **Course report:** [`paper/course_report/AA_M1_SobhanBahrami.pdf`](paper/course_report/AA_M1_SobhanBahrami.pdf) (single-column A4 in Times New Roman 12 pt, UFAR / Université de Toulouse layout, with all 9 vector figures, 3 formal algorithms, Kruskal/Prim source excerpts, and reproduction commands).
-- **Interactive visualization:** Open [`viz/index.html`](viz/index.html) directly in any modern browser. All interactive solvers, 3D views, and benchmark plots (including `bert-base-uncased` BERTScore) run offline; the 84-second 1080p 60fps explainer film plays locally when `viz/assets/metric_graph_explainer.mp4` is present and automatically falls back to streaming from [Cloudflare R2](https://pub-d51a0b4e59aa48ff913b0a9387f9c3f9.r2.dev/tsp-mst-llm/metric_graph_explainer.mp4) on fresh repository clones.
+- **Interactive visualization:** Open [`viz/index.html`](viz/index.html) in any modern browser for live TSP/MST solvers, interactive Cosine vs. Chordal geometry, corpus compression, token-tree pruning, benchmark plots, and the [visual explainer](https://pub-d51a0b4e59aa48ff913b0a9387f9c3f9.r2.dev/tsp-mst-llm/metric_graph_explainer.mp4).
 
 To rebuild all figures and the course report PDF (requires [Tectonic](https://tectonic-typesetting.github.io/)) from the frozen reference JSONs:
 

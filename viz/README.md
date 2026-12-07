@@ -12,7 +12,7 @@ Open [`index.html`](index.html) in any modern browser to explore the live solver
 | **04 Compression** | 5-stage replay of the 36-segment controlled corpus keeping the full 35-edge Prim MST and dashed cover assignments live while scrubbing `ε`. |
 | **05 Pruning** | Prompt-0 depth-3 candidate tree for `GPT-2` and `Qwen2.5-0.5B` with the real per-depth Prim MST forest (`w ≤ ε` cluster edges vs. `w > ε` cut edges) and DSU summary overlaid live. |
 | **06 Evidence** | 3-pillar summary plus modal benchmark plots (including semicircle scaling and `bert-base-uncased` BERTScore F1), data tables, and links to reference JSONs and Python modules. |
-| **07 Story Film** | 84-second 1080p 60fps blended Manim + Remotion explainer video (plays local `assets/metric_graph_explainer.mp4` first when present offline, with automatic fallback to Cloudflare R2 at `pub-d51a0b4e59aa48ff913b0a9387f9c3f9.r2.dev`) in a fullscreen-capable player with plain-English demonstrations, MathML equations, 6 act jumps, and synced captions. |
+| **07 Visual Explainer** | Guided video walkthrough covering tokenization, TSP/MST bounds, cosine vs. chordal geometry, corpus compression, and token-tree pruning, with section jumps and synced equations. |
 
 ## Rebuilding & Tests
 
