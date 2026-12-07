@@ -5,6 +5,8 @@ M1 Advanced Algorithms (Topic 9: TSP Factorial Complexity & MST) · Academic Yea
 
 This repository is my M1 Advanced Algorithms project connecting classical Traveling Salesperson Problem (TSP) and Minimum Spanning Tree (MST) algorithms to two language-model efficiency problems: offline prompt corpus compression above a fixed BPE tokenizer, and online pruning of speculative token candidate trees.
 
+**[Read the Course Report (PDF)](paper/course_report/AA_M1_SobhanBahrami.pdf)** · **[Watch the Visual Explainer](https://pub-d51a0b4e59aa48ff913b0a9387f9c3f9.r2.dev/tsp-mst-llm/metric_graph_explainer.mp4)** · **[Interactive Visualization](viz/index.html)**
+
 ## Visual Explainer
 
 [![Visual explainer preview](https://pub-d51a0b4e59aa48ff913b0a9387f9c3f9.r2.dev/tsp-mst-llm/explainer_preview.gif)](https://pub-d51a0b4e59aa48ff913b0a9387f9c3f9.r2.dev/tsp-mst-llm/metric_graph_explainer.mp4)
